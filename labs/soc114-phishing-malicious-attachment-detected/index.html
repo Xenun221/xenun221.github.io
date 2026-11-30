@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Phishing com fatura falsa e anexo malicioso do Office, com host isolado e e-mail removido.">
+  <title>SOC114 · Malicious Attachment Detected | Portfólio SOC</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://xenun221.github.io/labs/soc114-phishing-malicious-attachment-detected/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Portfólio SOC | Gabriel Nunes Nascimento">
+  <meta property="og:title" content="SOC114 · Malicious Attachment Detected | Portfólio SOC">
+  <meta property="og:description" content="Phishing com fatura falsa e anexo malicioso do Office, com host isolado e e-mail removido.">
+  <meta property="og:url" content="https://xenun221.github.io/labs/soc114-phishing-malicious-attachment-detected/index.html">
+  <meta property="og:image" content="https://xenun221.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&amp;display=swap">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body id="inicio" class="case-document">
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="header"><div class="wrap bar">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">GN</span><span>Gabriel Nunes <small>PORTFÓLIO SOC</small></span></a>
+    <nav aria-label="Navegação principal"><a href="../../index.html#competencias">Competências</a><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#contato">Contato</a></nav>
+  </div></header>
+  <main id="principal" class="wrap case-page">
+    <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Phishing</span></div>
+    <article>
+      <header class="case-heading"><h1>SOC114 · Malicious Attachment Detected</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Phishing</dd></div><div><dt>Caso</dt><dd>SOC114</dd></div><div><dt>Registro</dt><dd>Verdadeiro positivo</dd></div></dl></header>
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Alerta de phishing de 31/01/2021: o e-mail “Invoice”, enviado por accounting@cmail.carleton.ca para richard@letsdefend.io, trazia um anexo do Office classificado como malicioso no VirusTotal (37 de 62 detecções, associado à CVE-2017-11882). O Log Management mostrou uma requisição de proxy do host 172[.]16[.]17[.]45 para 5[.]135[.]143[.]133 que partiu do Excel, o que indica que o anexo foi aberto. O host foi isolado no EDR, o e-mail foi removido e o caso foi encaminhado ao N2.</p></section>
+      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">E-mail</th><td><code>accounting@cmail.carleton.ca</code></td><td>Remetente (assunto “Invoice”).</td></tr><tr><th scope="row">E-mail</th><td><code>richard@letsdefend.io</code></td><td>Destinatário.</td></tr><tr><th scope="row">IP</th><td><code>49[.]234[.]43[.]39</code></td><td>Endereço SMTP de origem do e-mail.</td></tr><tr><th scope="row">SHA-256</th><td><code>44e65a641fb970031c5efed324676b5018803e0a768608d3e186152102615795</code></td><td>Anexo (.xlsx, 2,12 MB), 37 de 62 detecções no VirusTotal, CVE-2017-11882.</td></tr><tr><th scope="row">IP</th><td><code>5[.]135[.]143[.]133</code></td><td>Destino da conexão de proxy, na porta 443.</td></tr><tr><th scope="row">URL</th><td><code>hxxp://andaluciabeach[.]net/image/network[.]exe</code></td><td>Requisição de saída feita pelo processo EQNEDT32.EXE.</td></tr><tr><th scope="row">Host</th><td><code>172[.]16[.]17[.]45</code></td><td>RichardPRD (Windows 10, usuário richard), isolado no EDR.</td></tr></tbody></table></div></section>
+      <section class="report-content" aria-labelledby="report-title">
+        <h2 id="report-title">Passo a passo da investigação</h2>
+        <div class="case-sections"><section id="coleta-do-e-mail" class="level3">
+<h3>Coleta do e-mail</h3>
+<p>No Investigation Channel, abri o alerta SOC114 (regra de phishing, severidade alta, MITRE T1598.001) e identifiquei o remetente <code>accounting@cmail.carleton.ca</code>, o destinatário <code>richard@letsdefend.io</code>, o assunto “Invoice” e o endereço SMTP <code>49[.]234[.]43[.]39</code>. A ação do dispositivo era <strong>Allowed</strong>.</p>
+<figure class="report-shot" data-evidence="1"><a href="images/a114b2c3-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Detalhes do alerta SOC114 no Investigation Channel."><img src="images/a114b2c3-001.webp" width="1440" height="543" loading="lazy" decoding="async" alt="Detalhes do alerta SOC114 no Investigation Channel."></a><figcaption>Detalhes do alerta SOC114 no Investigation Channel.</figcaption></figure>
+</section>
+<section id="an-lise-no-email-security" class="level3">
+<h3>Análise no Email Security</h3>
+<p>Localizei a mensagem no Email Security. O corpo era uma fatura genérica (“Dear customer, your invoice for the shopping you have done is attached”) e trazia um anexo protegido por senha.</p>
+<figure class="report-shot" data-evidence="2"><a href="images/a114b2c3-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: Mensagem localizada no Email Security."><img src="images/a114b2c3-002.webp" width="1440" height="576" loading="lazy" decoding="async" alt="Mensagem localizada no Email Security."></a><figcaption>Mensagem localizada no Email Security.</figcaption></figure>
+<figure class="report-shot" data-evidence="3"><a href="images/a114b2c3-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: Corpo da mensagem e anexo."><img src="images/a114b2c3-003.webp" width="1440" height="585" loading="lazy" decoding="async" alt="Corpo da mensagem e anexo."></a><figcaption>Corpo da mensagem e anexo.</figcaption></figure>
+</section>
+<section id="consulta-do-hash-no-virustotal" class="level3">
+<h3>Consulta do hash no VirusTotal</h3>
+<p>Consultei o hash do anexo no VirusTotal. O arquivo foi sinalizado como malicioso por 37 de 62 fornecedores, com rótulos como <code>cve-2017-11882</code> e <code>exploit</code>, e classificado como trojan/downloader.</p>
+<figure class="report-shot" data-evidence="4"><a href="images/a114b2c3-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: Resultado do hash no VirusTotal."><img src="images/a114b2c3-004.webp" width="1440" height="734" loading="lazy" decoding="async" alt="Resultado do hash no VirusTotal."></a><figcaption>Resultado do hash no VirusTotal.</figcaption></figure>
+</section>
+<section id="rela-es-do-arquivo-e-ip-malicioso" class="level3">
+<h3>Relações do arquivo e IP malicioso</h3>
+<p>Na aba de relações, o arquivo contata domínios como <code>andaluciabeach[.]net</code> e o IP <code>5[.]135[.]143[.]133</code>. Pesquisei esse IP no Log Management (Destination Address) e encontrei um evento de proxy.</p>
+<figure class="report-shot" data-evidence="5"><a href="images/a114b2c3-005.webp" target="_blank" rel="noopener" aria-label="Ampliar: Domínios e IPs contatados pelo arquivo."><img src="images/a114b2c3-005.webp" width="676" height="876" loading="lazy" decoding="async" alt="Domínios e IPs contatados pelo arquivo."></a><figcaption>Domínios e IPs contatados pelo arquivo.</figcaption></figure>
+<figure class="report-shot" data-evidence="6"><a href="images/a114b2c3-006.webp" target="_blank" rel="noopener" aria-label="Ampliar: Busca no Log Management pelo IP de destino."><img src="images/a114b2c3-006.webp" width="1440" height="713" loading="lazy" decoding="async" alt="Busca no Log Management pelo IP de destino."></a><figcaption>Busca no Log Management pelo IP de destino.</figcaption></figure>
+</section>
+<section id="isolamento-do-host" class="level3">
+<h3>Isolamento do host</h3>
+<p>O evento mostra o host <code>172[.]16[.]17[.]45</code> acessando <code>hxxp://andaluciabeach[.]net/image/network[.]exe</code> pelo processo <code>EQNEDT32.EXE</code>, com o <code>excel.exe</code> como processo pai. Isso indica que o anexo foi aberto e que houve tentativa de baixar um executável. No EDR, o host <strong>RichardPRD</strong> foi marcado como comprometido e isolado (<em>Host Contained</em>).</p>
+<figure class="report-shot" data-evidence="7"><a href="images/a114b2c3-007.webp" target="_blank" rel="noopener" aria-label="Ampliar: Host RichardPRD isolado no EDR."><img src="images/a114b2c3-007.webp" width="1440" height="706" loading="lazy" decoding="async" alt="Host RichardPRD isolado no EDR."></a><figcaption>Host RichardPRD isolado no EDR.</figcaption></figure>
+</section>
+<section id="remo-o-do-e-mail" class="level3">
+<h3>Remoção do e-mail</h3>
+<p>No Email Security, removi a mensagem da caixa do usuário (ação <strong>Deleted</strong>).</p>
+<figure class="report-shot" data-evidence="8"><a href="images/a114b2c3-008.webp" target="_blank" rel="noopener" aria-label="Ampliar: E-mail removido no Email Security."><img src="images/a114b2c3-008.webp" width="1440" height="624" loading="lazy" decoding="async" alt="E-mail removido no Email Security."></a><figcaption>E-mail removido no Email Security.</figcaption></figure>
+</section>
+<section id="relat-rio-do-incidente" class="level3">
+<h3>Relatório do incidente</h3>
+<p>Registrei o relatório no playbook: o e-mail continha anexo, o anexo foi analisado em sandbox de terceiros e classificado como malicioso, a mensagem havia sido entregue e os artefatos foram registrados. O caso foi encaminhado ao N2 para análise complementar.</p>
+<figure class="report-shot" data-evidence="9"><a href="images/a114b2c3-009.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pergunta sobre anexos ou URLs no e-mail."><img src="images/a114b2c3-009.webp" width="741" height="415" loading="lazy" decoding="async" alt="Pergunta sobre anexos ou URLs no e-mail."></a><figcaption>Pergunta sobre anexos ou URLs no e-mail.</figcaption></figure>
+<figure class="report-shot" data-evidence="10"><a href="images/a114b2c3-010.webp" target="_blank" rel="noopener" aria-label="Ampliar: Classificação do anexo como malicioso."><img src="images/a114b2c3-010.webp" width="780" height="529" loading="lazy" decoding="async" alt="Classificação do anexo como malicioso."></a><figcaption>Classificação do anexo como malicioso.</figcaption></figure>
+<figure class="report-shot" data-evidence="11"><a href="images/a114b2c3-011.webp" target="_blank" rel="noopener" aria-label="Ampliar: Verificação da entrega ao usuário."><img src="images/a114b2c3-011.webp" width="715" height="286" loading="lazy" decoding="async" alt="Verificação da entrega ao usuário."></a><figcaption>Verificação da entrega ao usuário.</figcaption></figure>
+<figure class="report-shot" data-evidence="12"><a href="images/a114b2c3-012.webp" target="_blank" rel="noopener" aria-label="Ampliar: Registro dos artefatos no playbook."><img src="images/a114b2c3-012.webp" width="712" height="629" loading="lazy" decoding="async" alt="Registro dos artefatos no playbook."></a><figcaption>Registro dos artefatos no playbook.</figcaption></figure>
+</section>
+</div>
+      </section>
+      <section class="report-section"><h2>Conclusão</h2><p>Phishing confirmado, com anexo do Office malicioso que explora a CVE-2017-11882. O log de proxy mostra que o anexo foi aberto e tentou baixar um executável. O host foi isolado, o e-mail foi removido e o caso foi escalado ao N2.</p></section>
+<section class="report-section"><h2>Lições aprendidas</h2><ul><li>Confirmar a execução pelos logs: o processo pai (excel.exe) mostra que o anexo foi aberto.</li><li>Isolar o host e remover o e-mail da caixa do usuário.</li><li>Escalar ao N2 quando há indício de comprometimento.</li></ul></section>
+      <p class="lab-note">Exercício simulado. Algumas capturas foram recortadas ou tiveram campos ocultados.</p>
+    </article>
+    <nav class="case-neighbors" aria-label="Páginas vizinhas"><a href="../soc120-phishing-mail-detected-internal-to-internal/index.html"><span aria-hidden="true">←</span> Anterior: SOC120</a><a href="../115-soc165-poss-vel-payload-de-inje-o-sql-detectado/index.html"><span aria-hidden="true">→</span> Próximo: SOC165</a></nav>
+  </main>
+  <footer class="footer"><div class="wrap footer-content">
+    <div><strong>Gabriel Nunes Nascimento</strong><p>Portfólio de estudos em segurança defensiva.</p></div>
+    <a href="https://app.notion.com/p/Labs-Lets-Defend-3f9a931bc51c80a49198c1f0eaf91fb8?source=copy_link" target="_blank" rel="noopener noreferrer">Índice original no Notion <span aria-hidden="true">↗</span></a>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </div></footer>
+</body></html>

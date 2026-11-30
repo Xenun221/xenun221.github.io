@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Análise de uma captura SMTP no Wireshark para identificar o destinatário, a senha e o anexo de um e-mail.">
+  <title>Disclose The Agent | Portfólio SOC</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://xenun221.github.io/labs/disclose-the-agent/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Portfólio SOC | Gabriel Nunes Nascimento">
+  <meta property="og:title" content="Disclose The Agent | Portfólio SOC">
+  <meta property="og:description" content="Análise de uma captura SMTP no Wireshark para identificar o destinatário, a senha e o anexo de um e-mail.">
+  <meta property="og:url" content="https://xenun221.github.io/labs/disclose-the-agent/index.html">
+  <meta property="og:image" content="https://xenun221.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&amp;display=swap">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body id="inicio" class="case-document">
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="header"><div class="wrap bar">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">GN</span><span>Gabriel Nunes <small>PORTFÓLIO SOC</small></span></a>
+    <nav aria-label="Navegação principal"><a href="../../index.html#competencias">Competências</a><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#contato">Contato</a></nav>
+  </div></header>
+  <main id="principal" class="wrap case-page">
+    <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Desafios</span></div>
+    <article>
+      <header class="case-heading"><h1>Disclose The Agent</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Desafios</dd></div><div><dt>Caso</dt><dd>PCAP-02</dd></div><div><dt>Registro</dt><dd>Desafio concluído</dd></div></dl></header>
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Desafio de análise de tráfego: a captura <code>smtpchallenge.pcap</code> traz o envio de um e-mail via SMTP sem criptografia, do computador de Ann (192[.]168[.]1[.]159) para o servidor da AOL (64[.]12[.]102[.]142), na porta 587. No Wireshark foi possível ler o destinatário, decodificar a senha (Base64) e extrair o anexo <code>secretrendezvous.docx</code>, cuja imagem revela o país do encontro: México.</p></section>
+      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">E-mail</th><td><code>mistersecretx@aol.com</code></td><td>Destinatário do e-mail (comando RCPT TO).</td></tr><tr><th scope="row">Senha</th><td><code>558r00lz</code></td><td>Credencial de Ann, decodificada de Base64 (AUTH LOGIN).</td></tr><tr><th scope="row">Arquivo</th><td><code>secretrendezvous.docx</code></td><td>Anexo enviado, no pacote 557.</td></tr><tr><th scope="row">IP</th><td><code>192[.]168[.]1[.]159</code></td><td>Computador de Ann (origem).</td></tr><tr><th scope="row">IP</th><td><code>64[.]12[.]102[.]142</code></td><td>Servidor de e-mail da AOL (destino, porta 587).</td></tr></tbody></table></div></section>
+      <section class="report-content" aria-labelledby="report-title">
+        <h2 id="report-title">Passo a passo da investigação</h2>
+        <div class="case-sections"><section id="vis-o-geral-do-tr-fego" class="level3">
+<h3>Visão geral do tráfego</h3>
+<p>O tráfego é SMTP. O pacote <strong>557</strong> contém o e-mail completo (IMF) enviado por Ann, com o texto “Hi sweetheart! Bring your fake passport and a bathing suit. Address attached.”. O anexo é um <code>.docx</code> codificado em Base64.</p>
+</section>
+<section id="e-mail-do-destinat-rio" class="level3">
+<h3>E-mail do destinatário</h3>
+<p>Com o filtro <code>smtp</code>, localizei o comando <code>RCPT TO</code>, que mostra para quem o e-mail foi enviado: <code>mistersecretx@aol.com</code>.</p>
+</section>
+<section id="senha-de-ann" class="level3">
+<h3>Senha de Ann</h3>
+<p>No <code>AUTH LOGIN</code>, o servidor pede usuário e senha, e o cliente responde em Base64. Colei a senha no CyberChef com a receita <em>From Base64</em> e obtive <code>558r00lz</code>. Base64 é codificação, não criptografia.</p>
+</section>
+<section id="arquivo-anexado" class="level3">
+<h3>Arquivo anexado</h3>
+<p>No pacote 557, em <em>Internet Message Format &gt; MIME Multipart</em>, o cabeçalho <code>Content-Disposition</code> mostra o nome do arquivo: <code>secretrendezvous.docx</code>.</p>
+</section>
+<section id="pa-s-do-encontro" class="level3">
+<h3>País do encontro</h3>
+<p>Extraí o anexo com <em>Show Packet Bytes</em> (decodificando Base64) e analisei o <code>.docx</code>, que é um ZIP: a imagem em <code>word/media/image1.png</code> indica o país <strong>México</strong>.</p>
+</section>
+<section id="hash-do-anexo" class="level3">
+<h3>Hash do anexo</h3>
+<p>O hash MD5 do anexo é calculado com <code>md5sum secretrendezvous.docx</code>, sobre o arquivo já decodificado. O valor não foi registrado nas anotações deste desafio.</p>
+</section>
+</div>
+      </section>
+      <section class="report-section"><h2>Conclusão</h2><p>O e-mail, a senha, o nome do anexo e o país foram identificados a partir de uma captura SMTP sem TLS. A resposta do hash MD5 não foi registrada.</p></section>
+<section class="report-section"><h2>Lições aprendidas</h2><ul><li>SMTP sem TLS deixa credenciais e anexos visíveis no tráfego.</li><li>Base64 é codificação, não proteção.</li><li>O Wireshark reconstrói e-mails inteiros (Export Objects &gt; IMF), inclusive anexos.</li><li>Arquivos .docx são ZIPs e podem esconder imagens e textos.</li></ul></section>
+      <p class="lab-note">Exercício simulado. Algumas capturas foram recortadas ou tiveram campos ocultados.</p>
+    </article>
+    <nav class="case-neighbors" aria-label="Páginas vizinhas"><a href="../desafio02-mshtml/index.html"><span aria-hidden="true">←</span> Anterior: DOC-05</a><a href="../shellshock-attack/index.html"><span aria-hidden="true">→</span> Próximo: PCAP-03</a></nav>
+  </main>
+  <footer class="footer"><div class="wrap footer-content">
+    <div><strong>Gabriel Nunes Nascimento</strong><p>Portfólio de estudos em segurança defensiva.</p></div>
+    <a href="https://app.notion.com/p/Labs-Lets-Defend-3f9a931bc51c80a49198c1f0eaf91fb8?source=copy_link" target="_blank" rel="noopener noreferrer">Índice original no Notion <span aria-hidden="true">↗</span></a>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </div></footer>
+</body></html>
