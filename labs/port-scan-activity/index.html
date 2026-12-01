@@ -33,25 +33,29 @@
     <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Desafios</span></div>
     <article>
       <header class="case-heading"><h1>Port Scan Activity</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Desafios</dd></div><div><dt>Caso</dt><dd>PCAP-04</dd></div><div><dt>Registro</dt><dd>Desafio concluído</dd></div></dl></header>
-      <section class="report-section report-summary"><h2>Resumo</h2><p>Desafio de análise de tráfego: a captura <code>port_scan.pcap</code> mostra uma varredura de portas feita por <code>10[.]42[.]42[.]253</code>. O alvo que respondeu foi <code>10[.]42[.]42[.]50</code>, e o MAC do sistema Apple é <code>00:16:cb:92:6e:dc</code>. O sistema Windows foi buscado pelo TTL 128, mas o IP não foi registrado.</p></section>
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Desafio de análise de tráfego: a captura <code>port_scan.pcap</code> mostra uma varredura de portas feita por <code>10[.]42[.]42[.]253</code>. O alvo que respondeu foi <code>10[.]42[.]42[.]50</code>, e o MAC do sistema Apple é <code>00:16:cb:92:6e:dc</code>. O sistema Windows foi buscado pelo TTL 128, mas o IP final não foi registrado.</p></section>
       <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">IP</th><td><code>10[.]42[.]42[.]253</code></td><td>Origem da varredura (muitos SYN para várias portas).</td></tr><tr><th scope="row">IP</th><td><code>10[.]42[.]42[.]50</code></td><td>Alvo que respondeu ao scan.</td></tr><tr><th scope="row">MAC</th><td><code>00:16:cb:92:6e:dc</code></td><td>Sistema Apple encontrado (Ethernet II).</td></tr></tbody></table></div></section>
       <section class="report-content" aria-labelledby="report-title">
         <h2 id="report-title">Passo a passo da investigação</h2>
         <div class="case-sections"><section id="ip-que-faz-a-varredura" class="level3">
 <h3>IP que faz a varredura</h3>
 <p>Em <em>Statistics &gt; Conversations</em> e com o filtro <code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code>, o mesmo IP manda SYN para muitas portas: <code>10[.]42[.]42[.]253</code>.</p>
+<figure class="report-shot" data-evidence="1"><a href="images/90575ca9-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pedidos SYN do IP que faz a varredura."><img src="images/90575ca9-001.webp" width="1434" height="423" loading="lazy" decoding="async" alt="Pedidos SYN do IP que faz a varredura."></a><figcaption>Pedidos SYN do IP que faz a varredura.</figcaption></figure>
 </section>
 <section id="ip-encontrado-pelo-scan" class="level3">
 <h3>IP encontrado pelo scan</h3>
 <p>Com o filtro <code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 1</code> (SYN/ACK, portas abertas), o IP que responde ao scanner é <code>10[.]42[.]42[.]50</code>.</p>
+<figure class="report-shot" data-evidence="2"><a href="images/90575ca9-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: Respostas SYN/ACK do alvo."><img src="images/90575ca9-002.webp" width="1312" height="236" loading="lazy" decoding="async" alt="Respostas SYN/ACK do alvo."></a><figcaption>Respostas SYN/ACK do alvo.</figcaption></figure>
 </section>
 <section id="mac-do-sistema-apple" class="level3">
 <h3>MAC do sistema Apple</h3>
 <p>Na camada Ethernet II, o campo Destination do mesmo filtro mostra o fabricante Apple: <code>00:16:cb:92:6e:dc</code>.</p>
+<figure class="report-shot" data-evidence="3"><a href="images/90575ca9-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: Camada Ethernet II com o MAC do sistema Apple."><img src="images/90575ca9-003.webp" width="1440" height="425" loading="lazy" decoding="async" alt="Camada Ethernet II com o MAC do sistema Apple."></a><figcaption>Camada Ethernet II com o MAC do sistema Apple.</figcaption></figure>
 </section>
 <section id="sistema-windows" class="level3">
 <h3>Sistema Windows</h3>
-<p>O Windows usa TTL inicial 128 (Linux e macOS usam 64). Apliquei o filtro <code>ip.ttl &gt; 64</code> para achar o IP de origem desses pacotes, mas o resultado não foi registrado nas anotações.</p>
+<p>O Windows usa TTL inicial 128 (Linux e macOS usam 64). Filtrei por TTL acima de 64 e abri um pacote com <em>Time to live: 128</em>. O IP final do sistema Windows não foi registrado nas anotações.</p>
+<figure class="report-shot" data-evidence="4"><a href="images/90575ca9-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pacote com TTL 128 (indício de Windows)."><img src="images/90575ca9-004.webp" width="987" height="412" loading="lazy" decoding="async" alt="Pacote com TTL 128 (indício de Windows)."></a><figcaption>Pacote com TTL 128 (indício de Windows).</figcaption></figure>
 </section>
 </div>
       </section>

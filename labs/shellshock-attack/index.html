@@ -33,26 +33,31 @@
     <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Desafios</span></div>
     <article>
       <header class="case-heading"><h1>Shellshock Attack</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Desafios</dd></div><div><dt>Caso</dt><dd>PCAP-03</dd></div><div><dt>Registro</dt><dd>Desafio concluído</dd></div></dl></header>
-      <section class="report-section report-summary"><h2>Resumo</h2><p>Desafio de análise de tráfego: a captura <code>shellshock.pcap</code> traz um ataque Shellshock contra um servidor web. No Wireshark, os pacotes HTTP mostraram que o servidor é <strong>Ubuntu</strong>, e o <em>Follow &gt; TCP Stream</em> permitiu ler o comando que o atacante tentou executar.</p></section>
-      
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Desafio de análise de tráfego: a captura <code>shellshock.pcap</code> traz uma requisição <code>GET /exploitable.cgi</code> com o payload Shellshock no cabeçalho User-Agent, contra o servidor 10[.]246[.]50[.]6 (Apache/2.2.22 em Ubuntu). O comando que o atacante tentou executar foi <code>/bin/ping -c1 10.246.50.2</code>, e o servidor respondeu HTTP 500.</p></section>
+      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">IP</th><td><code>10[.]246[.]50[.]6</code></td><td>Servidor alvo (Apache/2.2.22, Ubuntu), porta 80.</td></tr><tr><th scope="row">IP</th><td><code>10[.]246[.]50[.]2</code></td><td>Origem da requisição e destino do ping.</td></tr><tr><th scope="row">URL</th><td><code>/exploitable.cgi</code></td><td>Script CGI explorado.</td></tr><tr><th scope="row">Payload</th><td><code>() { :;}; /bin/ping -c1 10.246.50.2</code></td><td>Enviado no cabeçalho User-Agent.</td></tr></tbody></table></div></section>
       <section class="report-content" aria-labelledby="report-title">
         <h2 id="report-title">Passo a passo da investigação</h2>
         <div class="case-sections"><section id="sistema-operacional-do-servidor" class="level3">
 <h3>Sistema operacional do servidor</h3>
-<p>Abri o pacote HTTP e verifiquei os cabeçalhos da resposta: o servidor é <strong>Ubuntu</strong>.</p>
+<p>Abri o pacote HTTP e verifiquei a resposta do servidor: o cabeçalho <code>Server</code> e a página de erro indicam <strong>Ubuntu</strong>.</p>
+<figure class="report-shot" data-evidence="1"><a href="images/5e1150c1-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pacote HTTP da captura."><img src="images/5e1150c1-001.webp" width="1111" height="534" loading="lazy" decoding="async" alt="Pacote HTTP da captura."></a><figcaption>Pacote HTTP da captura.</figcaption></figure>
+<figure class="report-shot" data-evidence="2"><a href="images/5e1150c1-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: Follow HTTP Stream com a indicação do Ubuntu."><img src="images/5e1150c1-002.webp" width="1008" height="545" loading="lazy" decoding="async" alt="Follow HTTP Stream com a indicação do Ubuntu."></a><figcaption>Follow HTTP Stream com a indicação do Ubuntu.</figcaption></figure>
 </section>
 <section id="servidor-de-aplica-o-e-vers-o" class="level3">
 <h3>Servidor de aplicação e versão</h3>
-<p>A mesma resposta HTTP identifica o servidor de aplicação e a versão em execução no alvo. O valor consta apenas nas capturas originais e não foi transcrito nas anotações.</p>
+<p>O cabeçalho da resposta HTTP 500 mostra <code>Server: Apache/2.2.22 (Ubuntu)</code>, ou seja, <strong>Apache 2.2.22</strong>.</p>
+<figure class="report-shot" data-evidence="3"><a href="images/5e1150c1-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: Follow TCP Stream com a versão do Apache em destaque."><img src="images/5e1150c1-003.webp" width="982" height="618" loading="lazy" decoding="async" alt="Follow TCP Stream com a versão do Apache em destaque."></a><figcaption>Follow TCP Stream com a versão do Apache em destaque.</figcaption></figure>
 </section>
 <section id="comando-do-atacante" class="level3">
 <h3>Comando do atacante</h3>
-<p>Com <em>Follow &gt; TCP Stream</em> no pacote da requisição, li o comando que o atacante tentou executar no servidor por meio do cabeçalho vulnerável. O valor consta apenas nas capturas originais.</p>
+<p>Com <em>Follow &gt; TCP Stream</em> no pacote da requisição, li o payload no cabeçalho <code>User-Agent: () { :;}; /bin/ping -c1 10.246.50.2</code>. O padrão <code>() { :;};</code> é a assinatura do Shellshock (CVE-2014-6271): o Bash executa o comando que vem depois da função. O comando é <code>/bin/ping -c1 10.246.50.2</code>.</p>
+<figure class="report-shot" data-evidence="4"><a href="images/5e1150c1-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: Menu Follow &amp;gt; TCP Stream no Wireshark."><img src="images/5e1150c1-004.webp" width="1438" height="514" loading="lazy" decoding="async" alt="Menu Follow &amp;gt; TCP Stream no Wireshark."></a><figcaption>Menu Follow &amp;gt; TCP Stream no Wireshark.</figcaption></figure>
+<figure class="report-shot" data-evidence="5"><a href="images/5e1150c1-005.webp" target="_blank" rel="noopener" aria-label="Ampliar: Requisição com o payload Shellshock no User-Agent."><img src="images/5e1150c1-005.webp" width="1007" height="588" loading="lazy" decoding="async" alt="Requisição com o payload Shellshock no User-Agent."></a><figcaption>Requisição com o payload Shellshock no User-Agent.</figcaption></figure>
 </section>
 </div>
       </section>
-      <section class="report-section"><h2>Conclusão</h2><p>Foi possível identificar o sistema operacional do alvo e o comando do ataque lendo o tráfego HTTP no Wireshark.</p></section>
-<section class="report-section"><h2>Lições aprendidas</h2><ul><li>Os cabeçalhos HTTP revelam o sistema e o servidor de aplicação.</li><li>Follow &gt; TCP Stream mostra a requisição completa do atacante.</li><li>Shellshock explora o Bash por meio de variáveis de ambiente preenchidas por cabeçalhos HTTP.</li></ul></section>
+      <section class="report-section"><h2>Conclusão</h2><p>O servidor é um Apache 2.2.22 em Ubuntu e o atacante tentou executar <code>/bin/ping -c1 10.246.50.2</code> pelo cabeçalho User-Agent. O HTTP 500 mostra que o script CGI falhou, mas a captura não permite confirmar se o ping foi executado.</p></section>
+<section class="report-section"><h2>Lições aprendidas</h2><ul><li>Os cabeçalhos HTTP revelam o sistema e o servidor de aplicação.</li><li>Follow &gt; TCP Stream mostra a requisição completa do atacante.</li><li>Shellshock explora o Bash por meio de variáveis de ambiente preenchidas por cabeçalhos HTTP, como o User-Agent.</li></ul></section>
       <p class="lab-note">Exercício simulado. Algumas capturas foram recortadas ou tiveram campos ocultados.</p>
     </article>
     <nav class="case-neighbors" aria-label="Páginas vizinhas"><a href="../disclose-the-agent/index.html"><span aria-hidden="true">←</span> Anterior: PCAP-02</a><a href="../port-scan-activity/index.html"><span aria-hidden="true">→</span> Próximo: PCAP-04</a></nav>

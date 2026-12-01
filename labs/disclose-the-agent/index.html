@@ -44,18 +44,23 @@
 <section id="e-mail-do-destinat-rio" class="level3">
 <h3>E-mail do destinatário</h3>
 <p>Com o filtro <code>smtp</code>, localizei o comando <code>RCPT TO</code>, que mostra para quem o e-mail foi enviado: <code>mistersecretx@aol.com</code>.</p>
+<figure class="report-shot" data-evidence="1"><a href="images/d15c10a1-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Comando RCPT TO no Wireshark com o destinatário."><img src="images/d15c10a1-001.webp" width="1440" height="627" loading="lazy" decoding="async" alt="Comando RCPT TO no Wireshark com o destinatário."></a><figcaption>Comando RCPT TO no Wireshark com o destinatário.</figcaption></figure>
 </section>
 <section id="senha-de-ann" class="level3">
 <h3>Senha de Ann</h3>
 <p>No <code>AUTH LOGIN</code>, o servidor pede usuário e senha, e o cliente responde em Base64. Colei a senha no CyberChef com a receita <em>From Base64</em> e obtive <code>558r00lz</code>. Base64 é codificação, não criptografia.</p>
+<figure class="report-shot" data-evidence="2"><a href="images/d15c10a1-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: Senha decodificada de Base64."><img src="images/d15c10a1-002.webp" width="1348" height="788" loading="lazy" decoding="async" alt="Senha decodificada de Base64."></a><figcaption>Senha decodificada de Base64.</figcaption></figure>
 </section>
 <section id="arquivo-anexado" class="level3">
 <h3>Arquivo anexado</h3>
 <p>No pacote 557, em <em>Internet Message Format &gt; MIME Multipart</em>, o cabeçalho <code>Content-Disposition</code> mostra o nome do arquivo: <code>secretrendezvous.docx</code>.</p>
+<figure class="report-shot" data-evidence="3"><a href="images/d15c10a1-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: Nome do anexo no cabeçalho MIME."><img src="images/d15c10a1-003.webp" width="1024" height="644" loading="lazy" decoding="async" alt="Nome do anexo no cabeçalho MIME."></a><figcaption>Nome do anexo no cabeçalho MIME.</figcaption></figure>
 </section>
 <section id="pa-s-do-encontro" class="level3">
 <h3>País do encontro</h3>
-<p>Extraí o anexo com <em>Show Packet Bytes</em> (decodificando Base64) e analisei o <code>.docx</code>, que é um ZIP: a imagem em <code>word/media/image1.png</code> indica o país <strong>México</strong>.</p>
+<p>Extraí o anexo decodificando o Base64 (CyberChef e <em>Follow TCP Stream</em>) e analisei o <code>.docx</code>, que é um ZIP: a imagem em <code>word/media/image1.png</code> indica o país <strong>México</strong>.</p>
+<figure class="report-shot" data-evidence="4"><a href="images/d15c10a1-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: Receita From Base64 no CyberChef."><img src="images/d15c10a1-004.webp" width="409" height="240" loading="lazy" decoding="async" alt="Receita From Base64 no CyberChef."></a><figcaption>Receita From Base64 no CyberChef.</figcaption></figure>
+<figure class="report-shot" data-evidence="5"><a href="images/d15c10a1-005.webp" target="_blank" rel="noopener" aria-label="Ampliar: Conteúdo Base64 do anexo no Follow TCP Stream."><img src="images/d15c10a1-005.webp" width="1440" height="624" loading="lazy" decoding="async" alt="Conteúdo Base64 do anexo no Follow TCP Stream."></a><figcaption>Conteúdo Base64 do anexo no Follow TCP Stream.</figcaption></figure>
 </section>
 <section id="hash-do-anexo" class="level3">
 <h3>Hash do anexo</h3>
