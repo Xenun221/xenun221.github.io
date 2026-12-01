@@ -109,6 +109,54 @@ h2{font-size:clamp(28px,3vw,38px);font-weight:900;letter-spacing:-.045em;margin-
 @media(max-width:580px){.case-page{width:calc(100% - 32px);padding-top:15px}.case-heading h1{font-size:clamp(29px,8.8vw,44px)}.case-facts>div{padding:7px 9px}.report-section,.report-iocs,.report-content{margin-top:27px}.table-scroll table{min-width:0;table-layout:fixed;font-size:12px}.table-scroll :is(th,td){padding:7px 6px;overflow-wrap:anywhere}.table-scroll :is(th,td):first-child{width:23%}.table-scroll :is(th,td):nth-child(2){width:37%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* TEMA B — Painel SIEM (fila de alertas) */
+:root{--bg:#0a101c;--panel:#101a2b;--line:#1f2d45;--ink:#e8eef8;--muted:#8fa2bd;--green:#38bdf8;--crit:#f43f5e;--high:#fb923c;--med:#facc15;--low:#34d399;--mal:#a78bfa;--mono:ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace}
+body{background:var(--bg);background-image:linear-gradient(rgba(56,189,248,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.035) 1px,transparent 1px);background-size:32px 32px}
+.header{background:#0b1322;border-bottom:1px solid var(--line)}
+.header::before{content:"● SOC ONLINE   |   FILA DE CASOS   |   LETSDEFEND";display:block;padding:5px max(20px,calc((100% - 1160px)/2));font:600 10.5px var(--mono);color:var(--low);background:#08111d;border-bottom:1px solid var(--line);letter-spacing:.12em;white-space:nowrap;overflow:hidden}
+.monogram{background:#0d2740;border-color:#1d5a85;color:var(--green);border-radius:6px}
+nav a{padding:10px 12px;border-radius:6px}nav a:hover{background:#12223a;color:var(--green)}
+.kicker{background:#0d2238;border-color:#1d4468;color:var(--green);border-radius:4px}.kicker span{background:var(--low);box-shadow:0 0 10px var(--low)}
+h1{font-weight:900;letter-spacing:-.05em}h1 span{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px}
+.stats div{border-radius:6px;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--green);padding:12px 14px}
+.stats div:nth-child(2){border-top-color:var(--mal)}.stats div:nth-child(3){border-top-color:var(--high)}
+.stats dd{font-size:30px;color:var(--ink)}.stats dt{text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;font-weight:700}
+.contact-links a,.search,.filters button,.skills li{background:var(--panel);border-color:var(--line);border-radius:6px}
+.radar{background:radial-gradient(ellipse at 50% 45%,#0f2540 0%,#0b1626 60%,#0a101c 100%);border-color:#1d3556;border-radius:10px}
+.radar-head,figcaption{color:#8fb2d8;border-color:#1d3556}.radar svg *{filter:hue-rotate(115deg) saturate(1.1)}
+.eyebrow{color:var(--green)}.skills{border-color:var(--line)}
+.filters button[aria-pressed=true]{background:var(--green);color:#04202f;border-color:var(--green)}
+/* catálogo como fila de alertas */
+.cards{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.cards::before{content:"CÓD.            CATEGORIA          CASO                                                                    STATUS";white-space:pre;display:block;padding:9px 16px 9px 22px;font:700 10.5px var(--mono);letter-spacing:.1em;color:var(--muted);background:#0c1627;border-bottom:1px solid var(--line);overflow:hidden}
+.card{display:grid;grid-template-columns:120px 150px 1fr 230px 20px;align-items:center;gap:14px;min-height:0;padding:12px 16px 12px 22px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;position:relative}
+.card:last-of-type{border-bottom:0}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sev,var(--green))}
+.card-meta,.card-action{display:contents}
+.card-meta span:last-child{order:-1;grid-column:1;font:700 12px var(--mono);color:var(--ink);letter-spacing:.04em}
+.card-meta span:first-child{grid-column:2;justify-self:start;font:700 10.5px var(--mono);letter-spacing:.06em;color:var(--sev,var(--green));border:1px solid var(--sev,var(--green));padding:3px 8px;border-radius:4px;background:color-mix(in srgb,var(--sev,var(--green)) 12%,transparent)}
+.card h3{grid-column:3;margin:0;font-size:15px;font-weight:700}
+.card-action span:first-child{grid-column:4;color:var(--muted);font-size:13px}
+.card-action span:last-child{grid-column:5;color:var(--green)}
+.card:hover,.card:focus-visible{background:#13213a;border-color:var(--line)}
+.card[data-cat=Phishing]{--sev:var(--high)}.card[data-cat="Ataques Web"]{--sev:var(--crit)}.card[data-cat=Malware]{--sev:var(--mal)}.card[data-cat=Desafios]{--sev:var(--green)}
+.card.featured{background:#0f2036;--sev:var(--high)}
+.card[hidden]{display:none}
+.footer{background:#0b1322;border-color:var(--line)}
+.case-tag{background:#0d2238;border-color:#1d4468;color:var(--green);border-radius:4px}
+.case-heading{border-left:4px solid var(--green);padding-left:16px}
+.case-facts>div{border-radius:6px;background:var(--panel);border-top:2px solid var(--green)}
+.report-section h2,.report-iocs h2,.report-content>h2{text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:var(--green);font-family:var(--mono);border-bottom:1px solid var(--line);padding-bottom:8px}
+.table-scroll,.table-scroll table{border-radius:6px}.table-scroll thead th{background:#0c1627;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.table-scroll code,.case-sections code{color:#7dd3fc}
+.case-sections>section{border-radius:8px;border-left:3px solid var(--green);background:var(--panel)}
+.report-shot a{border-color:#27405f;border-radius:6px}
+@media(max-width:900px){.card{grid-template-columns:90px 1fr 20px;row-gap:4px}.card-meta span:first-child{grid-column:2;justify-self:start}.card h3{grid-column:1/-1}.card-action span:first-child{grid-column:1/3}.card-action span:last-child{grid-column:3}.cards::before{display:none}}
+@media(max-width:700px){.header::before{display:none}.stats{grid-template-columns:1fr 1fr 1fr}}
+.cards::before{display:none}
+.card.featured .card-meta span:last-child{font-size:0}.card.featured .card-meta span:last-child::after{content:"SOC141";font-size:12px}
+
 @media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#c9d1d9;--ink:#111;--muted:#444;--green:#0b6e4f}
 body{background:#fff;color:#111;font-size:12px}.header,.skip,.filters,.search,.results,.case-neighbors,.footer,.radar,.back,.empty{display:none!important}
 a{color:#111}.report-shot img{max-width:100%;height:auto;break-inside:avoid}figure,table,blockquote,.report-section{break-inside:avoid}.card{break-inside:avoid;border-color:#c9d1d9}
