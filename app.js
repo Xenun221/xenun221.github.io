@@ -38,3 +38,25 @@ document.querySelector('#clear').addEventListener('click', () => {
   search.focus();
 });
 render();
+
+// Filtro de ferramentas
+const toolFilters = document.querySelector('#tool-filters');
+if (toolFilters) {
+  const toolCards = [...document.querySelectorAll('#tools .tool')];
+  toolFilters.addEventListener('click', event => {
+    const button = event.target.closest('button[data-tool]');
+    if (!button) return;
+    const group = button.dataset.tool;
+    for (const b of toolFilters.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+    for (const card of toolCards) card.hidden = !(group === 'Todos' || card.dataset.group === group);
+  });
+}
+// Imprimir só o currículo
+const printCv = document.querySelector('#print-cv');
+if (printCv) {
+  printCv.addEventListener('click', () => {
+    document.body.classList.add('cv-print');
+    window.print();
+  });
+  window.addEventListener('afterprint', () => document.body.classList.remove('cv-print'));
+}

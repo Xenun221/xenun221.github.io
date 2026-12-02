@@ -157,7 +157,63 @@ h1{font-weight:900;letter-spacing:-.05em}h1 span{color:var(--green)}
 .cards::before{display:none}
 .card.featured .card-meta span:last-child{font-size:0}.card.featured .card-meta span:last-child::after{content:"SOC141";font-size:12px}
 
+
+/* ===== Portfólio v2: seções novas ===== */
+html{scroll-padding-top:5.5rem}
+nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font-weight:800;font-size:14px}
+.btn:hover{border-color:var(--green);color:var(--green)}.btn.primary{background:var(--green);border-color:var(--green);color:#04202f}.btn.primary:hover{color:#04202f;filter:brightness(1.1)}
+.term{margin:0;min-width:0;background:#08111d;border:1px solid #1d3556;border-radius:10px;overflow:hidden}
+.term-head{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #1d3556;background:#0c1627;font:700 11px var(--mono);letter-spacing:.1em;color:#8fb2d8}
+.term-head i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--low);box-shadow:0 0 8px var(--low);margin-right:6px}
+.term-body{margin:0;padding:18px 18px 20px;font:500 13px/1.75 var(--mono);color:#d7e4f5;white-space:pre-wrap;overflow-wrap:anywhere}
+.t-dim{color:#6f86a6}.t-ok{color:var(--low)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:none;margin:6px 0 40px}
+.stats-row div:nth-child(4){border-top-color:var(--low)}
+.about,.skills-matrix,.badges,.projects,.cv,.contact{padding:36px 0;border-top:1px solid var(--line)}
+.section-note{color:var(--muted);margin:8px 0 18px;max-width:70ch}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}.about-grid p{color:#c5cfd8}
+.sub{margin:30px 0 12px;font-size:18px}
+.skill-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.skill{border-bottom:1px solid var(--line)}.skill:last-child{border-bottom:0}
+.skill summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none;min-height:48px}
+.skill summary::-webkit-details-marker{display:none}
+.skill summary::before{content:"▸";color:var(--green);margin-right:10px;transition:transform .15s}.skill[open] summary::before{transform:rotate(90deg)}
+.skill-name{font-weight:800;flex:1}.skill-ev{font:600 12px var(--mono);color:var(--green);text-align:right}
+.skill:hover{background:#13213a}.skill p{padding:0 18px 16px 42px;color:#c5cfd8}
+.tool-filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.tool-filters button{font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--panel);padding:7px 13px;border-radius:999px;min-height:36px}
+.tool-filters button:hover{border-color:var(--green)}.tool-filters button[aria-pressed=true]{background:var(--green);color:#04202f;border-color:var(--green)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tool[hidden]{display:none}.tool h3{font-size:17px}
+.tool-tag{align-self:flex-start;font:700 10.5px var(--mono);letter-spacing:.06em;color:var(--green);border:1px solid #1d4468;border-radius:4px;padding:2px 8px;background:#0d2238}
+.tool dt{font:700 11px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-top:6px}.tool dd{color:#c5cfd8;font-size:14px}
+.badge-groups{display:flex;flex-direction:column;gap:22px}
+.badge-group h3{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.badge-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:12.5px;font-weight:700;color:#c5cfd8;line-height:1.3}
+.badge img{width:80px;height:80px;border-radius:50%;transition:transform .15s,box-shadow .15s}.badge:hover img{transform:translateY(-3px) scale(1.05);box-shadow:0 6px 18px rgba(56,189,248,.35)}
+.badge.locked{opacity:.55}.badge.locked span::after{content:" (em andamento)";display:block;font-weight:500;color:var(--muted);font-size:11px}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.project{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.project p{color:#c5cfd8}.project-link{color:var(--green);font-weight:800;margin-top:auto}.project-link:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}.tags li{font:600 12px var(--mono);border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:#0c1627;color:#9fb6d3}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cv-head{display:none}
+.cv-block{margin-top:26px}.cv-block h3{font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.cv-block p,.cv-block li{color:#c5cfd8}.cv-block ul{padding-left:1.2rem;margin:8px 0}.cv-skills{list-style:none!important;padding:0!important}.cv-skills li{margin-bottom:6px}
+.cv-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}.cv-row span{color:var(--muted);font:600 13px var(--mono)}
+.cv-job em{color:var(--muted)}
+@media(max-width:900px){.tools{grid-template-columns:1fr 1fr}.about-grid,.project-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}}
+@media(max-width:560px){.tools{grid-template-columns:1fr}.skill summary{flex-direction:column;align-items:flex-start;gap:4px}.skill-ev{text-align:left}.skill p{padding-left:18px}.term-body{font-size:12px}}
+
 @media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#c9d1d9;--ink:#111;--muted:#444;--green:#0b6e4f}
 body{background:#fff;color:#111;font-size:12px}.header,.skip,.filters,.search,.results,.case-neighbors,.footer,.radar,.back,.empty{display:none!important}
 a{color:#111}.report-shot img{max-width:100%;height:auto;break-inside:avoid}figure,table,blockquote,.report-section{break-inside:avoid}.card{break-inside:avoid;border-color:#c9d1d9}
 .kicker,.case-tag,.stats div,.skills li,.case-facts>div{background:#fff!important;border-color:#c9d1d9!important}}
+
+@media print{body.cv-print .hero,body.cv-print .stats-row,body.cv-print .about,body.cv-print .skills-matrix,body.cv-print .badges,body.cv-print .projects,body.cv-print .labs,body.cv-print .contact,body.cv-print .cv-top{display:none!important}
+body.cv-print .cv{border:0;padding:0}body.cv-print .cv-head{display:block!important;text-align:center;margin-bottom:8px}.cv-head strong{display:block;font-size:20px}.cv-head span{display:block;font-size:11px}
+.cv-block h3{color:#111!important;border-color:#111!important}.cv-block p,.cv-block li,.cv-job em{color:#111!important}.cv-row span{color:#444!important}}
