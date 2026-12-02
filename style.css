@@ -140,7 +140,7 @@ h1{font-weight:900;letter-spacing:-.05em}h1 span{color:var(--green)}
 .card-action span:first-child{grid-column:4;color:var(--muted);font-size:13px}
 .card-action span:last-child{grid-column:5;color:var(--green)}
 .card:hover,.card:focus-visible{background:#13213a;border-color:var(--line)}
-.card[data-cat=Phishing]{--sev:var(--high)}.card[data-cat="Ataques Web"]{--sev:var(--crit)}.card[data-cat=Malware]{--sev:var(--mal)}.card[data-cat=Desafios]{--sev:var(--green)}
+.card[data-cat=Phishing]{--sev:var(--high)}.card[data-cat="Ataques Web"]{--sev:var(--crit)}.card[data-cat=Malware]{--sev:var(--mal)}.card[data-cat=Desafios]{--sev:var(--green)}.card[data-cat="Threat Intel"]{--sev:var(--med)}
 .card.featured{background:#0f2036;--sev:var(--high)}
 .card[hidden]{display:none}
 .footer{background:#0b1322;border-color:var(--line)}
