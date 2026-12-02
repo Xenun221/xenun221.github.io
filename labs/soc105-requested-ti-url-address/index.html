@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Alerta de Threat Intel sobre uma URL encurtada do bit.ly, investigado com VirusTotal, EDR, logs, AbuseIPDB e Shodan e classificado como falso positivo.">
+  <title>SOC105 · Requested T.I. URL Address | Portfólio SOC</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://xenun221.github.io/labs/soc105-requested-ti-url-address/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Portfólio SOC | Gabriel Nunes Nascimento">
+  <meta property="og:title" content="SOC105 · Requested T.I. URL Address | Portfólio SOC">
+  <meta property="og:description" content="Alerta de Threat Intel sobre uma URL encurtada do bit.ly, investigado com VirusTotal, EDR, logs, AbuseIPDB e Shodan e classificado como falso positivo.">
+  <meta property="og:url" content="https://xenun221.github.io/labs/soc105-requested-ti-url-address/index.html">
+  <meta property="og:image" content="https://xenun221.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&amp;display=swap">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body id="inicio" class="case-document">
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="header"><div class="wrap bar">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">GN</span><span>Gabriel Nunes <small>PORTFÓLIO SOC</small></span></a>
+    <nav aria-label="Navegação principal"><a href="../../index.html#competencias">Competências</a><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#contato">Contato</a></nav>
+  </div></header>
+  <main id="principal" class="wrap case-page">
+    <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Threat Intel</span></div>
+    <article>
+      <header class="case-heading"><h1>SOC105 · Requested T.I. URL Address</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Threat Intel</dd></div><div><dt>Caso</dt><dd>SOC105</dd></div><div><dt>Registro</dt><dd>Falso positivo</dd></div></dl></header>
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Alerta de Threat Intel (severidade alta, dificuldade fácil) sobre o acesso do host 10[.]15[.]15[.]12 (MarksPhone, Android) à URL <code>hxxps[://]bit[.]ly/TAPSCAN</code>, que aponta para o IP 67[.]199[.]248[.]10. O VirusTotal marcou a URL em apenas 1 de 93 fornecedores e ela redireciona para uma página do Google Play. O IP tem score de abuso 0% no AbuseIPDB, o Shodan não trouxe evidências maliciosas e o EDR não mostrou nenhuma ação suspeita no host. O caso foi encerrado como <strong>falso positivo</strong>.</p></section>
+      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">URL</th><td><code>hxxps[://]bit[.]ly/TAPSCAN</code></td><td>Encurtador que redireciona para uma página do Google Play.</td></tr><tr><th scope="row">IP</th><td><code>67[.]199[.]248[.]10</code></td><td>Destino da requisição (Bitly Inc), porta 443. Score de abuso 0%.</td></tr><tr><th scope="row">IP</th><td><code>10[.]15[.]15[.]12</code></td><td>Host MarksPhone (Android 9), origem da requisição.</td></tr></tbody></table></div></section>
+      <section class="report-content" aria-labelledby="report-title">
+        <h2 id="report-title">Passo a passo da investigação</h2>
+        <div class="case-sections"><section id="abertura-do-ticket" class="level3">
+<h3>Abertura do ticket</h3>
+<p>Abri o ticket do alerta SOC105 (EventID 75, 07/03/2021, tipo ThreatIntel, severidade alta).</p>
+<figure class="report-shot" data-evidence="1"><a href="images/50c10501-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Alerta SOC105 e abertura do ticket."><img src="images/50c10501-001.webp" width="1440" height="506" loading="lazy" decoding="async" alt="Alerta SOC105 e abertura do ticket."></a><figcaption>Alerta SOC105 e abertura do ticket.</figcaption></figure>
+</section>
+<section id="url-no-virustotal" class="level3">
+<h3>URL no VirusTotal</h3>
+<p>Consultei <code>hxxps[://]bit[.]ly/TAPSCAN</code> no VirusTotal. A URL foi marcada por 1 de 93 fornecedores (Gridinsoft como phishing, AILabs como suspeita), e os demais a classificaram como limpa. O link redireciona para uma página do Google Play, o que é esperado em um link encurtado. Uma única detecção isolada não basta para considerar a URL maliciosa.</p>
+<figure class="report-shot" data-evidence="2"><a href="images/50c10501-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: Resultado da URL no VirusTotal."><img src="images/50c10501-002.webp" width="1440" height="686" loading="lazy" decoding="async" alt="Resultado da URL no VirusTotal."></a><figcaption>Resultado da URL no VirusTotal.</figcaption></figure>
+</section>
+<section id="host-no-edr" class="level3">
+<h3>Host no EDR</h3>
+<p>No EDR, o IP <code>10[.]15[.]15[.]12</code> corresponde ao host <strong>MarksPhone</strong> (Android 9). Não há processos nem ações maliciosas registrados.</p>
+<figure class="report-shot" data-evidence="3"><a href="images/50c10501-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: Host MarksPhone no EDR, sem atividade maliciosa."><img src="images/50c10501-003.webp" width="1440" height="719" loading="lazy" decoding="async" alt="Host MarksPhone no EDR, sem atividade maliciosa."></a><figcaption>Host MarksPhone no EDR, sem atividade maliciosa.</figcaption></figure>
+</section>
+<section id="log-management" class="level3">
+<h3>Log Management</h3>
+<p>No Log Management, pesquisei o IP <code>67[.]199[.]248[.]10</code> e encontrei requisições de proxy do host 10[.]15[.]15[.]12 na porta 443, com <em>Request URL</em> <code>https://bit.ly/TAPSCAN</code>. Não há ações suspeitas.</p>
+<figure class="report-shot" data-evidence="4"><a href="images/50c10501-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: Requisições de proxy para o IP de destino."><img src="images/50c10501-004.webp" width="1440" height="572" loading="lazy" decoding="async" alt="Requisições de proxy para o IP de destino."></a><figcaption>Requisições de proxy para o IP de destino.</figcaption></figure>
+</section>
+<section id="ip-no-abuseipdb" class="level3">
+<h3>IP no AbuseIPDB</h3>
+<p>No AbuseIPDB, o IP é da Bitly Inc (rede de entrega de conteúdo, EUA). O score de confiança de abuso é de 0% (baixo risco) e não há reportes nos últimos 60 dias.</p>
+<figure class="report-shot" data-evidence="5"><a href="images/50c10501-005.webp" target="_blank" rel="noopener" aria-label="Ampliar: Consulta do IP no AbuseIPDB."><img src="images/50c10501-005.webp" width="1440" height="718" loading="lazy" decoding="async" alt="Consulta do IP no AbuseIPDB."></a><figcaption>Consulta do IP no AbuseIPDB.</figcaption></figure>
+</section>
+<section id="ip-no-shodan" class="level3">
+<h3>IP no Shodan</h3>
+<p>A busca do IP no Shodan não mostrou evidências maliciosas.</p>
+<figure class="report-shot" data-evidence="6"><a href="images/50c10501-006.webp" target="_blank" rel="noopener" aria-label="Ampliar: Consulta do IP no Shodan."><img src="images/50c10501-006.webp" width="1440" height="717" loading="lazy" decoding="async" alt="Consulta do IP no Shodan."></a><figcaption>Consulta do IP no Shodan.</figcaption></figure>
+</section>
+<section id="resposta-do-playbook" class="level3">
+<h3>Resposta do playbook</h3>
+<p>No playbook, marquei os dados de Threat Intel como <strong>Non-malicious</strong>, registrei os artefatos (IP de destino, IP do host e URL) e finalizei o caso como falso positivo.</p>
+<figure class="report-shot" data-evidence="7"><a href="images/50c10501-007.webp" target="_blank" rel="noopener" aria-label="Ampliar: Análise dos dados de Threat Intel: não malicioso."><img src="images/50c10501-007.webp" width="702" height="472" loading="lazy" decoding="async" alt="Análise dos dados de Threat Intel: não malicioso."></a><figcaption>Análise dos dados de Threat Intel: não malicioso.</figcaption></figure>
+<figure class="report-shot" data-evidence="8"><a href="images/50c10501-008.webp" target="_blank" rel="noopener" aria-label="Ampliar: Artefatos registrados no playbook."><img src="images/50c10501-008.webp" width="770" height="559" loading="lazy" decoding="async" alt="Artefatos registrados no playbook."></a><figcaption>Artefatos registrados no playbook.</figcaption></figure>
+<figure class="report-shot" data-evidence="9"><a href="images/50c10501-009.webp" target="_blank" rel="noopener" aria-label="Ampliar: Resultado final: falso positivo."><img src="images/50c10501-009.webp" width="619" height="323" loading="lazy" decoding="async" alt="Resultado final: falso positivo."></a><figcaption>Resultado final: falso positivo.</figcaption></figure>
+</section>
+</div>
+      </section>
+      <section class="report-section"><h2>Conclusão</h2><p>Analisei o IP de destino no AbuseIPDB, a URL no VirusTotal e no Shodan, e os logs e o EDR do host do Mark (10[.]15[.]15[.]12). Não encontrei execução nem ação maliciosa. O alerta foi classificado como falso positivo.</p></section>
+<section class="report-section"><h2>Lições aprendidas</h2><ul><li>Uma detecção isolada em um único fornecedor deve ser cruzada com outras fontes antes de se concluir que algo é malicioso.</li><li>Encurtadores de URL pedem que se verifique para onde o link redireciona.</li><li>Cruzar Threat Intel, logs e EDR dá segurança para fechar um alerta como falso positivo.</li></ul></section>
+      <p class="lab-note">Exercício simulado. Algumas capturas foram recortadas ou tiveram campos ocultados.</p>
+    </article>
+    <nav class="case-neighbors" aria-label="Páginas vizinhas"><a href="../soc114-phishing-malicious-attachment-detected/index.html"><span aria-hidden="true">←</span> Anterior: SOC114</a><a href="../115-soc165-poss-vel-payload-de-inje-o-sql-detectado/index.html"><span aria-hidden="true">→</span> Próximo: SOC165</a></nav>
+  </main>
+  <footer class="footer"><div class="wrap footer-content">
+    <div><strong>Gabriel Nunes Nascimento</strong><p>Portfólio de estudos em segurança defensiva.</p></div>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </div></footer>
+</body></html>
