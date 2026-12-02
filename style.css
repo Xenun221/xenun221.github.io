@@ -157,6 +157,14 @@ h1{font-weight:900;letter-spacing:-.05em}h1 span{color:var(--green)}
 .cards::before{display:none}
 .card.featured .card-meta span:last-child{font-size:0}.card.featured .card-meta span:last-child::after{content:"SOC141";font-size:12px}
 
+.section-note{color:var(--muted);margin:8px 0 18px;max-width:70ch}
+.badge-groups{display:flex;flex-direction:column;gap:22px}
+.badge-group h3{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.badge-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:12.5px;font-weight:700;color:#c5cfd8;line-height:1.3}
+.badge img{width:80px;height:80px;border-radius:50%;transition:transform .15s,box-shadow .15s}.badge:hover img{transform:translateY(-3px) scale(1.05);box-shadow:0 6px 18px rgba(56,189,248,.35)}
+.badge.locked{opacity:.55}.badge.locked span::after{content:" (em andamento)";display:block;font-weight:500;color:var(--muted);font-size:11px}
+.badges{padding:36px 0;border-top:1px solid var(--line)}
 @media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#c9d1d9;--ink:#111;--muted:#444;--green:#0b6e4f}
 body{background:#fff;color:#111;font-size:12px}.header,.skip,.filters,.search,.results,.case-neighbors,.footer,.radar,.back,.empty{display:none!important}
 a{color:#111}.report-shot img{max-width:100%;height:auto;break-inside:avoid}figure,table,blockquote,.report-section{break-inside:avoid}.card{break-inside:avoid;border-color:#c9d1d9}
