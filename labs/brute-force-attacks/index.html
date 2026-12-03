@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Análise de uma captura RDP/HTTP e de um log SSH para identificar o alvo, as credenciais e a técnica de um ataque de força bruta.">
+  <title>Brute Force Attacks | Portfólio SOC</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://xenun221.github.io/labs/brute-force-attacks/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Portfólio SOC | Gabriel Nunes Nascimento">
+  <meta property="og:title" content="Brute Force Attacks | Portfólio SOC">
+  <meta property="og:description" content="Análise de uma captura RDP/HTTP e de um log SSH para identificar o alvo, as credenciais e a técnica de um ataque de força bruta.">
+  <meta property="og:url" content="https://xenun221.github.io/labs/brute-force-attacks/index.html">
+  <meta property="og:image" content="https://xenun221.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&amp;display=swap">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body id="inicio" class="case-document">
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="header"><div class="wrap bar">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">GN</span><span>Gabriel Nunes <small>PORTFÓLIO SOC</small></span></a>
+    <nav aria-label="Navegação principal"><a href="../../index.html#competencias">Competências</a><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#contato">Contato</a></nav>
+  </div></header>
+  <main id="principal" class="wrap case-page">
+    <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Desafios</span></div>
+    <article>
+      <header class="case-heading"><h1>Brute Force Attacks</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Desafios</dd></div><div><dt>Caso</dt><dd>PCAP-05</dd></div><div><dt>Registro</dt><dd>Desafio concluído</dd></div></dl></header>
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Desafio de investigação: o arquivo <code>BruteForce.7z</code> traz a captura <code>BruteForce.pcap</code> (tráfego RDP e HTTP) e o <code>auth.log</code> (logins SSH). O alvo é <code>51[.]116[.]96[.]181</code>, atacado a partir de <code>192[.]168[.]190[.]137</code> com tentativas de login em <code>/index.php</code> (HTTP) e no RDP. A combinação correta foi <code>web-hacker:admin12345</code>. No log SSH aparecem 7480 ocorrências de “Failed password”. A técnica é a T1110 (Brute Force) do MITRE ATT&amp;CK.</p></section>
+      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">IP</th><td><code>51[.]116[.]96[.]181</code></td><td>Servidor alvo (RDP na porta 3389 e HTTP na porta 80).</td></tr><tr><th scope="row">IP</th><td><code>192[.]168[.]190[.]137</code></td><td>Origem das tentativas na captura.</td></tr><tr><th scope="row">URL</th><td><code>/index.php</code></td><td>Página de login que recebeu os POSTs da força bruta.</td></tr><tr><th scope="row">Credencial</th><td><code>web-hacker:admin12345</code></td><td>Combinação que retornou “Correct”.</td></tr><tr><th scope="row">Host</th><td><code>t3m0-virtual-ma</code></td><td>clientName enviado no RDP (ClientData).</td></tr><tr><th scope="row">IP</th><td><code>41[.]38[.]160[.]33</code></td><td>Origem do login SSH aceito do usuário mmox, às 11:43:54.</td></tr><tr><th scope="row">MITRE</th><td><code>T1110</code></td><td>Brute Force.</td></tr></tbody></table></div></section>
+      <section class="report-content" aria-labelledby="report-title">
+        <h2 id="report-title">Passo a passo da investigação</h2>
+        <div class="case-sections"><section id="ip-do-servidor-alvo" class="level3">
+<h3>IP do servidor alvo</h3>
+<p>Na captura, a origem 192[.]168[.]190[.]137 envia vários SYN para a porta 3389 do <code>51[.]116[.]96[.]181</code>, seguidos de pacotes RDP com o cookie <code>mstshash=t3m0</code> (Negotiation Request). O alvo é <strong>51[.]116[.]96[.]181</strong>.</p>
+<figure class="report-shot" data-evidence="1"><a href="images/b7f3a1c2-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pacotes RDP com o cookie mstshash para o servidor alvo."><img src="images/b7f3a1c2-001.webp" width="1440" height="519" loading="lazy" decoding="async" alt="Pacotes RDP com o cookie mstshash para o servidor alvo."></a><figcaption>Pacotes RDP com o cookie mstshash para o servidor alvo.</figcaption></figure>
+</section>
+<section id="diret-rio-atacado" class="level3">
+<h3>Diretório atacado</h3>
+<p>Filtrando por HTTP, os POSTs seguem em sequência para o mesmo caminho. A resposta mostra <code>Request URI: http://51[.]116[.]96[.]181/index.php</code> e <code>Server: Apache/2.4.52 (Ubuntu)</code>. O alvo da força bruta é <strong>index.php</strong>.</p>
+<figure class="report-shot" data-evidence="2"><a href="images/b7f3a1c2-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: Sequência de POST /index.php e respostas 200 OK."><img src="images/b7f3a1c2-002.webp" width="1428" height="756" loading="lazy" decoding="async" alt="Sequência de POST /index.php e respostas 200 OK."></a><figcaption>Sequência de POST /index.php e respostas 200 OK.</figcaption></figure>
+</section>
+<section id="credencial-correta" class="level3">
+<h3>Credencial correta</h3>
+<p>Com <em>Follow &gt; HTTP Stream</em> nas tentativas, vi o corpo do POST (<code>username=t3m0&amp;password=TestTest</code>, enviado por <code>python-requests/2.31.0</code>) e a resposta da página “Fake Login Page” com <strong>Incorrect</strong> em vermelho. Procurei a resposta com <strong>Correct</strong> em verde (pacote 22249) e o POST anterior (pacote 22247) mostra <code>username=web-hacker</code> e <code>password=admin12345</code>.</p>
+<figure class="report-shot" data-evidence="3"><a href="images/b7f3a1c2-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: Menu Follow &amp;gt; HTTP Stream no Wireshark."><img src="images/b7f3a1c2-003.webp" width="1440" height="640" loading="lazy" decoding="async" alt="Menu Follow &amp;gt; HTTP Stream no Wireshark."></a><figcaption>Menu Follow &amp;gt; HTTP Stream no Wireshark.</figcaption></figure>
+<figure class="report-shot" data-evidence="4"><a href="images/b7f3a1c2-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: Tentativa incorreta: resposta com Incorrect."><img src="images/b7f3a1c2-004.webp" width="1071" height="696" loading="lazy" decoding="async" alt="Tentativa incorreta: resposta com Incorrect."></a><figcaption>Tentativa incorreta: resposta com Incorrect.</figcaption></figure>
+<figure class="report-shot" data-evidence="5"><a href="images/b7f3a1c2-005.webp" target="_blank" rel="noopener" aria-label="Ampliar: POST com a credencial web-hacker:admin12345."><img src="images/b7f3a1c2-005.webp" width="1440" height="367" loading="lazy" decoding="async" alt="POST com a credencial web-hacker:admin12345."></a><figcaption>POST com a credencial web-hacker:admin12345.</figcaption></figure>
+<figure class="report-shot" data-evidence="6"><a href="images/b7f3a1c2-006.webp" target="_blank" rel="noopener" aria-label="Ampliar: Resposta com Correct em verde."><img src="images/b7f3a1c2-006.webp" width="1440" height="452" loading="lazy" decoding="async" alt="Resposta com Correct em verde."></a><figcaption>Resposta com Correct em verde.</figcaption></figure>
+</section>
+<section id="contas-atacadas" class="level3">
+<h3>Contas atacadas</h3>
+<p>Filtrando por HTTP e olhando todos os POSTs, anotei os nomes de usuário tentados: MoSalah, t3m0, Messi, web-hacker, kareem, mostafa e mmox, ou seja, <strong>7 contas</strong>. No RDP, o nome aparece no cookie <code>mstshash</code> (filtro <code>rdp</code>), como o <code>t3m0</code> da primeira captura.</p>
+</section>
+<section id="clientname-do-atacante" class="level3">
+<h3>clientName do atacante</h3>
+<p>Com o filtro <code>rdp</code>, abri o pacote 23 (<em>ClientData</em>) e li o campo <code>clientName</code>: <strong>t3m0-virtual-ma</strong>.</p>
+<figure class="report-shot" data-evidence="7"><a href="images/b7f3a1c2-007.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pacote ClientData com o clientName em destaque."><img src="images/b7f3a1c2-007.webp" width="1440" height="660" loading="lazy" decoding="async" alt="Pacote ClientData com o clientName em destaque."></a><figcaption>Pacote ClientData com o clientName em destaque.</figcaption></figure>
+</section>
+<section id="ltimo-login-ssh-bem-sucedido" class="level3">
+<h3>Último login SSH bem-sucedido</h3>
+<p>No <code>auth.log</code>, filtrei por “Accepted”. O último registro é <code>Accepted password for mmox from 41[.]38[.]160[.]33 port 54464 ssh2</code>, com sessão aberta às <strong>11:43:54</strong> (25 de fevereiro). Resposta: <strong>mmox:11:43:54</strong>.</p>
+<figure class="report-shot" data-evidence="8"><a href="images/b7f3a1c2-008.webp" target="_blank" rel="noopener" aria-label="Ampliar: auth.log com o login aceito de mmox às 11:43:54."><img src="images/b7f3a1c2-008.webp" width="1440" height="658" loading="lazy" decoding="async" alt="auth.log com o login aceito de mmox às 11:43:54."></a><figcaption>auth.log com o login aceito de mmox às 11:43:54.</figcaption></figure>
+</section>
+<section id="tentativas-ssh-com-falha" class="level3">
+<h3>Tentativas SSH com falha</h3>
+<p>Filtrando o <code>auth.log</code> por “Failed password”, a busca do editor mostra 7480 ocorrências, como as de <code>root</code> a partir de 61[.]177[.]172[.]140. Resposta: <strong>7480</strong>.</p>
+<figure class="report-shot" data-evidence="9"><a href="images/b7f3a1c2-009.webp" target="_blank" rel="noopener" aria-label="Ampliar: Busca por “failed password” com 7480 ocorrências."><img src="images/b7f3a1c2-009.webp" width="1294" height="802" loading="lazy" decoding="async" alt="Busca por “failed password” com 7480 ocorrências."></a><figcaption>Busca por “failed password” com 7480 ocorrências.</figcaption></figure>
+</section>
+<section id="t-cnica-usada" class="level3">
+<h3>Técnica usada</h3>
+<p>Tentativas repetidas de login com várias contas e senhas correspondem à técnica <strong>T1110 - Brute Force</strong> do MITRE ATT&amp;CK (tática Credential Access).</p>
+</section>
+</div>
+      </section>
+      <section class="report-section"><h2>Conclusão</h2><p>O alvo, o diretório atacado, a credencial correta, o clientName, o último login SSH e a quantidade de falhas foram identificados a partir da captura e do log. A técnica é a T1110.</p></section>
+<section class="report-section"><h2>Lições aprendidas</h2><ul><li>Muitos POSTs seguidos para a mesma página de login são um padrão de força bruta.</li><li>O cookie mstshash do RDP mostra o nome de usuário de cada tentativa.</li><li>Uma resposta diferente (Correct em vez de Incorrect) revela o sucesso entre as falhas.</li><li>O auth.log mostra tanto as falhas (Failed password) quanto o acesso aceito (Accepted).</li></ul></section>
+      <p class="lab-note">Exercício simulado. Algumas capturas foram recortadas ou tiveram campos ocultados.</p>
+    </article>
+    <nav class="case-neighbors" aria-label="Páginas vizinhas"><a href="../port-scan-activity/index.html"><span aria-hidden="true">←</span> Anterior: PCAP-04</a></nav>
+  </main>
+  <footer class="footer"><div class="wrap footer-content">
+    <div><strong>Gabriel Nunes Nascimento</strong><p>Portfólio de estudos em segurança defensiva.</p></div>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </div></footer>
+</body></html>
