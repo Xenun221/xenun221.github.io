@@ -166,6 +166,10 @@ h1{font-weight:900;letter-spacing:-.05em}h1 span{color:var(--green)}
 .badge.locked{opacity:.55}.badge.locked span::after{content:" (em andamento)";display:block;font-weight:500;color:var(--muted);font-size:11px}
 .badges{padding:36px 0;border-top:1px solid var(--line)}
 @media(max-width:580px){.bar{flex-wrap:wrap;row-gap:0}nav{width:100%;justify-content:space-between;gap:4px}nav a{padding:10px 6px}}
+.diagram{margin:14px 0 20px;min-width:0}.diagram a{display:block;background:#0a0e13;border:1px solid #27405f;border-radius:6px;padding:14px;overflow:auto}.diagram a:hover{border-color:var(--green)}.diagram img{display:block;margin:0 auto;max-width:100%;height:auto}.diagram figcaption{padding:6px 0 0;font:500 13px/1.4 var(--font-body);color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:760px}.steps li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}.steps .step-n{font:700 12px/1 var(--mono);color:var(--muted)}.steps .step-t{min-width:0;overflow-wrap:anywhere;font-size:14px}.steps .step-s{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.steps .done{border-color:#1f6b4d}.steps .done .step-n,.steps .done .step-s{color:var(--green)}.steps .todo .step-t{color:var(--muted)}
+.report-section h3.sub{margin:18px 0 6px;font-size:16px}
+nav a[aria-current="page"]{color:var(--green)}
 @media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#c9d1d9;--ink:#111;--muted:#444;--green:#0b6e4f}
 body{background:#fff;color:#111;font-size:12px}.header,.skip,.filters,.search,.results,.case-neighbors,.footer,.radar,.back,.empty{display:none!important}
 a{color:#111}.report-shot img{max-width:100%;height:auto;break-inside:avoid}figure,table,blockquote,.report-section{break-inside:avoid}.card{break-inside:avoid;border-color:#c9d1d9}
