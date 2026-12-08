@@ -27,54 +27,54 @@
   <a class="skip" href="#principal">Pular para o conteúdo</a>
   <header class="header"><div class="wrap bar">
     <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">GN</span><span>Gabriel Nunes <small>PORTFÓLIO SOC</small></span></a>
-    <nav aria-label="Navegação principal"><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#competencias">Competências</a><a href="../../homelab/index.html">Home Lab</a><a href="../../index.html#contato">Contato</a></nav>
+    <nav aria-label="Navegação principal"><a href="../../index.html#competencias">Competências</a><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#contato">Contato</a></nav>
   </div></header>
   <main id="principal" class="wrap case-page">
     <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Phishing</span></div>
     <article>
       <header class="case-heading"><h1>Access to Blacklisted External URL Blocked by Firewall</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Phishing</dd></div><div><dt>Caso</dt><dd>THM-02</dd></div><div><dt>Registro</dt><dd>Verdadeiro positivo</dd></div></dl></header>
-      <section class="report-section report-summary"><h2>Resumo</h2><p>Alerta <strong>8816</strong> (severidade alta, origem firewall): o host <code>10[.]20[.]2[.]17</code> tentou acessar <code>hxxp[://]bit[.]ly/3sHkX3da12340</code> (<code>67[.]199[.]248[.]11</code>, porta 80). A URL foi apontada como phishing no VirusTotal e no TryDetectThis e o firewall <strong>bloqueou</strong> a conexão. Classificado como <strong>verdadeiro positivo</strong>, sem escalonamento.</p></section>
-      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">IP</th><td><code>10[.]20[.]2[.]17</code></td><td>Host interno de origem (porta 34257).</td></tr><tr><th scope="row">IP</th><td><code>67[.]199[.]248[.]11</code></td><td>Destino na porta 80. Netname BITLY (ARIN). 3/92 no VirusTotal.</td></tr><tr><th scope="row">URL</th><td><code>hxxp[://]bit[.]ly/3sHkX3da12340</code></td><td>Link encurtado. 2/93 no VirusTotal, MALICIOUS no TryDetectThis.</td></tr></tbody></table></div></section>
-      <section class="report-content" aria-labelledby="report-title">
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Alerta <strong>8816</strong> (severidade alta, firewall): o host <code>10[.]20[.]2[.]17</code> tentou acessar <code>hxxp[://]bit[.]ly/3sHkX3da12340</code>. A URL é maliciosa (phishing) e o firewall bloqueou a conexão. <strong>Verdadeiro positivo</strong>, sem escalonamento.</p></section>
+      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">IP</th><td><code>10[.]20[.]2[.]17</code></td><td>Host interno de origem (porta 34257).</td></tr><tr><th scope="row">IP</th><td><code>67[.]199[.]248[.]11</code></td><td>Destino, porta 80 (Netname BITLY).</td></tr><tr><th scope="row">URL</th><td><code>hxxp[://]bit[.]ly/3sHkX3da12340</code></td><td>Link encurtado malicioso (phishing).</td></tr></tbody></table></div></section>
+      <section class="report-section" id="dados-do-alerta"><h2>Dados do alerta</h2><ul><li><strong>Descrição:</strong> This alert was triggered when a user attempted to access an external URL that is listed in the organization’s blacklist or threat intelligence feeds. The firewall or proxy successfully blocked the outbound request, preventing the connection. Note: The blacklist only covers known threats. It does not guarantee protection against new or unknown malicious domains.</li><li><strong>Datasource:</strong> firewall</li><li><strong>Timestamp:</strong> 12/08/2026 19:34:59.057</li><li><strong>Action:</strong> blocked</li><li><strong>SourceIP:</strong> <code>10[.]20[.]2[.]17</code></li><li><strong>SourcePort:</strong> 34257</li><li><strong>DestinationIP:</strong> <code>67[.]199[.]248[.]11</code></li><li><strong>DestinationPort:</strong> 80</li><li><strong>URL:</strong> <code>hxxp[://]bit[.]ly/3sHkX3da12340</code></li><li><strong>Application:</strong> web-browsing</li><li><strong>Protocol:</strong> TCP</li><li><strong>Rule:</strong> Blocked Websites</li></ul></section>
+<section class="report-content" aria-labelledby="report-title">
         <h2 id="report-title">Passo a passo da investigação</h2>
-        <div class="case-sections"><section id="assumir-o-chamado-e-ler-o-playbook" class="level3">
-<h3>Assumir o chamado e ler o playbook</h3>
-<p>Escolhi o alerta de maior prioridade (8816, severidade alta). O playbook “Conexão de saída suspeita” orienta revisar os detalhes da conexão, avaliar a reputação do domínio ou IP e correlacionar com a atividade interna.</p>
+        <div class="case-sections"><section id="passo-1-assumir-o-chamado" class="level3">
+<h3>Passo 1: Assumir o chamado</h3>
+<p>Adicionamos o chamado à nossa fila e escolhemos o de maior prioridade.</p>
 <figure class="report-shot" data-evidence="1"><a href="images/thm02-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Alerta 8816 com os campos do firewall"><img src="images/thm02-001.webp" width="1440" height="703" loading="lazy" decoding="async" alt="Alerta 8816 com os campos do firewall"></a><figcaption>Alerta 8816 com os campos do firewall</figcaption></figure>
+</section>
+<section id="passo-2-playbook" class="level3">
+<h3>Passo 2: Playbook</h3>
+<p>Clicamos no “Playbook” para verificar as instruções que devem ser seguidas.</p>
 <figure class="report-shot" data-evidence="2"><a href="images/thm02-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: Playbook de conexão de saída suspeita"><img src="images/thm02-002.webp" width="1440" height="739" loading="lazy" decoding="async" alt="Playbook de conexão de saída suspeita"></a><figcaption>Playbook de conexão de saída suspeita</figcaption></figure>
 </section>
-<section id="reputa-o-do-ip-de-destino" class="level3">
-<h3>Reputação do IP de destino</h3>
-<p>O IP <code>67.199.248.11</code> aparece com <strong>3/92</strong> fornecedores marcando como malicioso no VirusTotal e com status <strong>MALICIOUS</strong> no TryDetectThis.</p>
+<section id="passo-3-reputa-o-do-ip-de-destino" class="level3">
+<h3>Passo 3: Reputação do IP de destino</h3>
+<p>Pegamos o IP <code>67[.]199[.]248[.]11</code> e realizamos uma consulta no VirusTotal e no TryDetectThis. O resultado mostrou que é um IP malicioso.</p>
 <figure class="report-shot" data-evidence="3"><a href="images/thm02-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: VirusTotal: IP 67.199.248.11 com 3/92 detecções"><img src="images/thm02-003.webp" width="1440" height="765" loading="lazy" decoding="async" alt="VirusTotal: IP 67.199.248.11 com 3/92 detecções"></a><figcaption>VirusTotal: IP 67.199.248.11 com 3/92 detecções</figcaption></figure>
 <figure class="report-shot" data-evidence="4"><a href="images/thm02-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: TryDetectThis: IP com status MALICIOUS"><img src="images/thm02-004.webp" width="909" height="710" loading="lazy" decoding="async" alt="TryDetectThis: IP com status MALICIOUS"></a><figcaption>TryDetectThis: IP com status MALICIOUS</figcaption></figure>
 </section>
-<section id="reputa-o-da-url" class="level3">
-<h3>Reputação da URL</h3>
-<p>A URL encurtada teve <strong>2/93</strong> detecções no VirusTotal (Fortinet e Gridinsoft como phishing) e <strong>MALICIOUS</strong> no TryDetectThis.</p>
+<section id="passo-4-reputa-o-da-url" class="level3">
+<h3>Passo 4: Reputação da URL</h3>
+<p>Pegamos a URL <code>hxxp[://]bit[.]ly/3sHkX3da12340</code> e analisamos também no VirusTotal e no TryDetectThis.</p>
 <figure class="report-shot" data-evidence="5"><a href="images/thm02-005.webp" target="_blank" rel="noopener" aria-label="Ampliar: TryDetectThis: URL bit.ly com status MALICIOUS"><img src="images/thm02-005.webp" width="981" height="807" loading="lazy" decoding="async" alt="TryDetectThis: URL bit.ly com status MALICIOUS"></a><figcaption>TryDetectThis: URL bit.ly com status MALICIOUS</figcaption></figure>
 <figure class="report-shot" data-evidence="6"><a href="images/thm02-006.webp" target="_blank" rel="noopener" aria-label="Ampliar: VirusTotal: URL com 2/93 detecções"><img src="images/thm02-006.webp" width="1440" height="847" loading="lazy" decoding="async" alt="VirusTotal: URL com 2/93 detecções"></a><figcaption>VirusTotal: URL com 2/93 detecções</figcaption></figure>
 </section>
-<section id="whois-e-abuseipdb" class="level3">
-<h3>WHOIS e AbuseIPDB</h3>
-<p>O WHOIS (ARIN) mostra o bloco 67.199.248.0/24 em nome da <strong>Bitly Inc</strong>. No AbuseIPDB o IP tem 0% de confiança de abuso, mas 863 relatos históricos. Como o IP é infraestrutura do encurtador, o veredito vem do link e não do IP isolado.</p>
+<section id="passo-5-whois-e-abuseipdb" class="level3">
+<h3>Passo 5: WHOIS e AbuseIPDB</h3>
+<p>Pegamos o IP <code>67[.]199[.]248[.]11</code> e colocamos no WHOIS e no AbuseIPDB.</p>
 <figure class="report-shot" data-evidence="7"><a href="images/thm02-007.webp" target="_blank" rel="noopener" aria-label="Ampliar: ARIN: bloco 67.199.248.0/24 em nome de Bitly Inc"><img src="images/thm02-007.webp" width="1134" height="898" loading="lazy" decoding="async" alt="ARIN: bloco 67.199.248.0/24 em nome de Bitly Inc"></a><figcaption>ARIN: bloco 67.199.248.0/24 em nome de Bitly Inc</figcaption></figure>
 <figure class="report-shot" data-evidence="8"><a href="images/thm02-008.webp" target="_blank" rel="noopener" aria-label="Ampliar: AbuseIPDB: 0% de confiança, 863 relatos"><img src="images/thm02-008.webp" width="1440" height="676" loading="lazy" decoding="async" alt="AbuseIPDB: 0% de confiança, 863 relatos"></a><figcaption>AbuseIPDB: 0% de confiança, 863 relatos</figcaption></figure>
 </section>
-<section id="logs-no-splunk" class="level3">
-<h3>Logs no Splunk</h3>
-<p>Pesquisei <code>DestinationIP="67.199.248.11"</code> no Splunk: um único evento, com <code>Action: blocked</code>, regra <em>Blocked Websites</em>, origem 10.20.2.17:34257 e destino porta 80. A conexão não foi concluída.</p>
+<section id="passo-6-logs-no-splunk" class="level3">
+<h3>Passo 6: Logs no Splunk</h3>
+<p>Entramos no Splunk e realizamos uma pesquisa com <code>DestinationIP="67.199.248.11"</code>. Verificamos que o endereço foi bloqueado pelo firewall, sem chance de o usuário acessar o link.</p>
 <figure class="report-shot" data-evidence="9"><a href="images/thm02-009.webp" target="_blank" rel="noopener" aria-label="Ampliar: Splunk: evento do firewall com Action blocked"><img src="images/thm02-009.webp" width="1440" height="617" loading="lazy" decoding="async" alt="Splunk: evento do firewall com Action blocked"></a><figcaption>Splunk: evento do firewall com Action blocked</figcaption></figure>
-</section>
-<section id="classifica-o" class="level3">
-<h3>Classificação</h3>
-<p>Fechei como <strong>verdadeiro positivo</strong>. Não houve escalonamento porque o bloqueio impediu o acesso.</p>
 <figure class="report-shot" data-evidence="10"><a href="images/thm02-010.webp" target="_blank" rel="noopener" aria-label="Ampliar: Janela de fechamento com True positive selecionado"><img src="images/thm02-010.webp" width="1440" height="715" loading="lazy" decoding="async" alt="Janela de fechamento com True positive selecionado"></a><figcaption>Janela de fechamento com True positive selecionado</figcaption></figure>
 </section>
 </div>
       </section>
-      <section class="report-section"><h2>Conclusão</h2><p>O host interno tentou abrir um link de phishing encurtado e o firewall bloqueou. Alerta verdadeiro positivo, sem comprometimento identificado.</p></section>
-<section class="report-section"><h2>Lições aprendidas</h2><ul><li>Encurtadores escondem o destino real, então a URL completa precisa de análise.</li><li>Um IP de serviço legítimo pode ter baixa reputação de abuso e ainda servir links maliciosos.</li><li>Correlacionar o alerta com o log do firewall confirma se a conexão foi bloqueada ou permitida.</li><li>Remediações: manter o bloqueio, localizar a origem do link, checar outros hosts e orientar o usuário.</li></ul></section>
+      <section class="report-section" id="relatorio"><h2>Relatório do alerta</h2><h3>Time of activity</h3><p>Dec 8th 2026 at 16:37</p><h3>List of Affected Entities</h3><ul><li>Source IP: <code>10[.]20[.]2[.]17</code> (host interno)</li><li>Destination IP: <code>67[.]199[.]248[.]11</code> (Netname: BITLY)</li><li>URL: <code>hxxp[://]bit[.]ly/3sHkX3da12340</code></li><li>Destination Port: 80 | Source Port: 34257 | Protocol: TCP</li></ul><h3>Reason for Classifying as True Positive</h3><p>O link <code>hxxp[://]bit[.]ly/3sHkX3da12340</code> é um encurtador. Verificamos no TryDetectThis e no VirusTotal, e ele é uma URL maliciosa (classificada como phishing). O host <code>10[.]20[.]2[.]17</code> tentou acessar o link, mas a conexão foi bloqueada pelo firewall.</p><h3>Reason for Escalating the Alert</h3><p>Não há motivo para escalonamento, pois o acesso foi bloqueado pelo firewall e não houve comprometimento.</p><h3>Recommended Remediation Actions</h3><ul><li>Manter o bloqueio da URL no firewall/proxy.</li><li>Verificar de onde veio o link (e-mail ou mensagem) e remover das outras caixas de entrada.</li><li>Orientar o usuário do host <code>10[.]20[.]2[.]17</code> sobre phishing.</li><li>Conferir se outros hosts tentaram acessar a mesma URL.</li></ul><h3>List of Attack Indicators</h3><ul><li>URL: <code>hxxp[://]bit[.]ly/3sHkX3da12340</code></li><li>IP: <code>67[.]199[.]248[.]11</code> (bit.ly, porta 80)</li></ul></section>
       <p class="lab-note">Exercício simulado. Algumas capturas foram recortadas ou tiveram campos ocultados.</p>
     </article>
     <nav class="case-neighbors" aria-label="Páginas vizinhas"><a href="../thm-soc-simulator-email-link-onboarding/index.html"><span aria-hidden="true">←</span> Anterior: THM-01</a><a href="../thm-soc-simulator-email-amazon-package/index.html"><span aria-hidden="true">→</span> Próximo: THM-03</a></nav>
