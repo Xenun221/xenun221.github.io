@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Triagem de um e-mail com typosquatting da Microsoft no SOC Simulator do TryHackMe, classificado como phishing e escalado.">
+  <title>Inbound Email Containing Suspicious External Link · Microsoft | Portfólio SOC</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://xenun221.github.io/labs/thm-soc-simulator-email-microsoft-typosquatting/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Portfólio SOC | Gabriel Nunes Nascimento">
+  <meta property="og:title" content="Inbound Email Containing Suspicious External Link · Microsoft | Portfólio SOC">
+  <meta property="og:description" content="Triagem de um e-mail com typosquatting da Microsoft no SOC Simulator do TryHackMe, classificado como phishing e escalado.">
+  <meta property="og:url" content="https://xenun221.github.io/labs/thm-soc-simulator-email-microsoft-typosquatting/index.html">
+  <meta property="og:image" content="https://xenun221.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&amp;display=swap">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body id="inicio" class="case-document">
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="header"><div class="wrap bar">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">GN</span><span>Gabriel Nunes <small>PORTFÓLIO SOC</small></span></a>
+    <nav aria-label="Navegação principal"><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#competencias">Competências</a><a href="../../homelab/index.html">Home Lab</a><a href="../../index.html#contato">Contato</a></nav>
+  </div></header>
+  <main id="principal" class="wrap case-page">
+    <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Phishing</span></div>
+    <article>
+      <header class="case-heading"><h1>Inbound Email Containing Suspicious External Link · Microsoft</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Phishing</dd></div><div><dt>Caso</dt><dd>THM-04</dd></div><div><dt>Registro</dt><dd>Verdadeiro positivo (escalado)</dd></div></dl></header>
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Alerta <strong>8817</strong> (severidade média): e-mail “Unusual Sign-In Activity on Your Microsoft Account”, de <code>no-reply[@]m1crosoftsupport[.]co</code> para <code>c.allen[@]thetrydaily[.]thm</code>, com o link <code>hxxps[://]m1crosoftsupport[.]co/login</code>. O domínio troca o “i” por “1” (typosquatting) e foi marcado como malicioso. Classificado como <strong>verdadeiro positivo</strong> e <strong>escalado</strong>, pois o usuário pode ter digitado a senha na página falsa.</p></section>
+      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">E-mail</th><td><code>no-reply[@]m1crosoftsupport[.]co</code></td><td>Remetente com typosquatting da Microsoft.</td></tr><tr><th scope="row">Domínio</th><td><code>m1crosoftsupport[.]co</code></td><td>MALICIOUS no TryDetectThis.</td></tr><tr><th scope="row">URL</th><td><code>hxxps[://]m1crosoftsupport[.]co/login</code></td><td>Página falsa de login. MALICIOUS.</td></tr><tr><th scope="row">IP</th><td><code>102[.]89[.]222[.]143</code></td><td>IP citado no corpo do e-mail (Lagos, Nigéria). CLEAN no TryDetectThis.</td></tr><tr><th scope="row">E-mail</th><td><code>c.allen[@]thetrydaily[.]thm</code></td><td>Destinatário.</td></tr></tbody></table></div></section>
+      <section class="report-content" aria-labelledby="report-title">
+        <h2 id="report-title">Passo a passo da investigação</h2>
+        <div class="case-sections"><section id="abrir-o-alerta" class="level3">
+<h3>Abrir o alerta</h3>
+<p>O alerta 8817 tem assunto de atividade de login incomum, remetente <code>m1crosoftsupport.co</code>, sem anexo e um link de “Review Activity” no corpo.</p>
+<figure class="report-shot" data-evidence="1"><a href="images/thm04-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Alerta 8817 com os campos do e-mail"><img src="images/thm04-001.webp" width="1440" height="542" loading="lazy" decoding="async" alt="Alerta 8817 com os campos do e-mail"></a><figcaption>Alerta 8817 com os campos do e-mail</figcaption></figure>
+</section>
+<section id="reputa-o-do-dom-nio-remetente" class="level3">
+<h3>Reputação do domínio remetente</h3>
+<p>O TryDetectThis marcou <code>m1crosoftsupport.co</code> como <strong>MALICIOUS</strong>. O nome imita “microsoft” trocando o “i” por “1”.</p>
+<figure class="report-shot" data-evidence="2"><a href="images/thm04-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: TryDetectThis: domínio com status MALICIOUS"><img src="images/thm04-002.webp" width="1026" height="816" loading="lazy" decoding="async" alt="TryDetectThis: domínio com status MALICIOUS"></a><figcaption>TryDetectThis: domínio com status MALICIOUS</figcaption></figure>
+</section>
+<section id="link-no-siem" class="level3">
+<h3>Link no SIEM</h3>
+<p>Filtrei o SIEM por <code>sender="no-reply@m1crosoftsupport.co"</code>. O corpo do e-mail leva à página <code>/login</code> do mesmo domínio, que também resultou <strong>MALICIOUS</strong> no TryDetectThis.</p>
+<figure class="report-shot" data-evidence="3"><a href="images/thm04-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: Splunk: evento do e-mail com o link de login"><img src="images/thm04-003.webp" width="1440" height="514" loading="lazy" decoding="async" alt="Splunk: evento do e-mail com o link de login"></a><figcaption>Splunk: evento do e-mail com o link de login</figcaption></figure>
+<figure class="report-shot" data-evidence="4"><a href="images/thm04-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: TryDetectThis: URL de login com status MALICIOUS"><img src="images/thm04-004.webp" width="1013" height="844" loading="lazy" decoding="async" alt="TryDetectThis: URL de login com status MALICIOUS"></a><figcaption>TryDetectThis: URL de login com status MALICIOUS</figcaption></figure>
+</section>
+<section id="ip-citado-no-e-mail" class="level3">
+<h3>IP citado no e-mail</h3>
+<p>O IP <code>102.89.222.143</code>, citado como origem do login, teve resultado <strong>CLEAN</strong>. Ele é só um detalhe do texto do e-mail e não muda o veredito.</p>
+<figure class="report-shot" data-evidence="5"><a href="images/thm04-005.webp" target="_blank" rel="noopener" aria-label="Ampliar: TryDetectThis: IP 102.89.222.143 com status CLEAN"><img src="images/thm04-005.webp" width="1148" height="825" loading="lazy" decoding="async" alt="TryDetectThis: IP 102.89.222.143 com status CLEAN"></a><figcaption>TryDetectThis: IP 102.89.222.143 com status CLEAN</figcaption></figure>
+</section>
+<section id="classifica-o-e-escalonamento" class="level3">
+<h3>Classificação e escalonamento</h3>
+<p>Fechei como <strong>verdadeiro positivo</strong> e escalei: como o link leva a uma página falsa de login, é preciso verificar o computador do usuário e saber se ele digitou credenciais.</p>
+<figure class="report-shot" data-evidence="6"><a href="images/thm04-006.webp" target="_blank" rel="noopener" aria-label="Ampliar: Janela de fechamento com True positive selecionado"><img src="images/thm04-006.webp" width="1440" height="713" loading="lazy" decoding="async" alt="Janela de fechamento com True positive selecionado"></a><figcaption>Janela de fechamento com True positive selecionado</figcaption></figure>
+</section>
+</div>
+      </section>
+      <section class="report-section"><h2>Conclusão</h2><p>Phishing de credenciais com typosquatting da Microsoft e página de login falsa. Escalado para checar o host e a conta do usuário.</p></section>
+<section class="report-section"><h2>Lições aprendidas</h2><ul><li>Typosquatting troca caracteres parecidos (como “i” por “1”) para imitar uma marca.</li><li>Um IP limpo citado no texto não torna o e-mail legítimo.</li><li>Se o usuário acessou o link, a senha deve ser redefinida.</li><li>Remediações: bloquear domínio e URL no firewall e remover o e-mail das caixas.</li></ul></section>
+      <p class="lab-note">Exercício simulado. Algumas capturas foram recortadas ou tiveram campos ocultados.</p>
+    </article>
+    <nav class="case-neighbors" aria-label="Páginas vizinhas"><a href="../thm-soc-simulator-email-amazon-package/index.html"><span aria-hidden="true">←</span> Anterior: THM-03</a></nav>
+  </main>
+  <footer class="footer"><div class="wrap footer-content">
+    <div><strong>Gabriel Nunes Nascimento</strong><p>Portfólio de estudos em segurança defensiva.</p></div>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </div></footer>
+</body></html>

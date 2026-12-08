@@ -113,7 +113,7 @@ h2{font-size:clamp(28px,3vw,38px);font-weight:900;letter-spacing:-.045em;margin-
 :root{--bg:#0a101c;--panel:#101a2b;--line:#1f2d45;--ink:#e8eef8;--muted:#8fa2bd;--green:#38bdf8;--crit:#f43f5e;--high:#fb923c;--med:#facc15;--low:#34d399;--mal:#a78bfa;--mono:ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace}
 body{background:var(--bg);background-image:linear-gradient(rgba(56,189,248,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.035) 1px,transparent 1px);background-size:32px 32px}
 .header{background:#0b1322;border-bottom:1px solid var(--line)}
-.header::before{content:"● SOC ONLINE   |   FILA DE CASOS   |   LETSDEFEND";display:block;padding:5px max(20px,calc((100% - 1160px)/2));font:600 10.5px var(--mono);color:var(--low);background:#08111d;border-bottom:1px solid var(--line);letter-spacing:.12em;white-space:nowrap;overflow:hidden}
+.header::before{content:"● SOC ONLINE   |   FILA DE CASOS   |   LETSDEFEND · TRYHACKME";display:block;padding:5px max(20px,calc((100% - 1160px)/2));font:600 10.5px var(--mono);color:var(--low);background:#08111d;border-bottom:1px solid var(--line);letter-spacing:.12em;white-space:nowrap;overflow:hidden}
 .monogram{background:#0d2740;border-color:#1d5a85;color:var(--green);border-radius:6px}
 nav a{padding:10px 12px;border-radius:6px}nav a:hover{background:#12223a;color:var(--green)}
 .kicker{background:#0d2238;border-color:#1d4468;color:var(--green);border-radius:4px}.kicker span{background:var(--low);box-shadow:0 0 10px var(--low)}
