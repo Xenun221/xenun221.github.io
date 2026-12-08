@@ -27,46 +27,47 @@
   <a class="skip" href="#principal">Pular para o conteúdo</a>
   <header class="header"><div class="wrap bar">
     <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">GN</span><span>Gabriel Nunes <small>PORTFÓLIO SOC</small></span></a>
-    <nav aria-label="Navegação principal"><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#competencias">Competências</a><a href="../../homelab/index.html">Home Lab</a><a href="../../index.html#contato">Contato</a></nav>
+    <nav aria-label="Navegação principal"><a href="../../index.html#competencias">Competências</a><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#contato">Contato</a></nav>
   </div></header>
   <main id="principal" class="wrap case-page">
     <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Phishing</span></div>
     <article>
       <header class="case-heading"><h1>Inbound Email Containing Suspicious External Link · Onboarding</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Phishing</dd></div><div><dt>Caso</dt><dd>THM-01</dd></div><div><dt>Registro</dt><dd>Falso positivo</dd></div></dl></header>
-      <section class="report-section report-summary"><h2>Resumo</h2><p>Alerta <strong>8814</strong> (severidade média) no SOC Simulator do TryHackMe: um e-mail de onboarding enviado por <code>onboarding[@]hrconnex[.]thm</code> para <code>j.garcia[@]thetrydaily[.]thm</code>, com um link de configuração de perfil. O domínio e o link não tiveram indício malicioso no TryDetectThis, não havia anexo e o alerta foi fechado como <strong>falso positivo</strong>, sem escalonamento.</p></section>
-      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">E-mail</th><td><code>onboarding[@]hrconnex[.]thm</code></td><td>Remetente. Sem indício malicioso.</td></tr><tr><th scope="row">E-mail</th><td><code>j.garcia[@]thetrydaily[.]thm</code></td><td>Destinatária.</td></tr><tr><th scope="row">Domínio</th><td><code>hrconnex[.]thm</code></td><td>Resultado CLEAN no TryDetectThis.</td></tr><tr><th scope="row">URL</th><td><code>hxxps[://]hrconnex[.]thm/onboarding/15400654060/j.garcia</code></td><td>Link do e-mail. Resultado CLEAN.</td></tr></tbody></table></div></section>
-      <section class="report-content" aria-labelledby="report-title">
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Alerta <strong>8814</strong> (severidade média) do SOC Simulator do TryHackMe: e-mail de onboarding com link para configurar o perfil. Domínio e link sem indício malicioso, sem anexo. Classificado como <strong>falso positivo</strong>, sem escalonamento.</p></section>
+      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">E-mail</th><td><code>onboarding[@]hrconnex[.]thm</code></td><td>Remetente. Sem indício malicioso.</td></tr><tr><th scope="row">E-mail</th><td><code>j.garcia[@]thetrydaily[.]thm</code></td><td>Destinatária.</td></tr><tr><th scope="row">Domínio</th><td><code>hrconnex[.]thm</code></td><td>Sem indício malicioso.</td></tr><tr><th scope="row">URL</th><td><code>hxxps[://]hrconnex[.]thm/onboarding/15400654060/j.garcia</code></td><td>Link do e-mail. Sem indício malicioso.</td></tr></tbody></table></div></section>
+      <section class="report-section" id="dados-do-alerta"><h2>Dados do alerta</h2><ul><li><strong>Descrição:</strong> This alert was triggered by an inbound email containing one or more external links due to potentially suspicious characteristics. As part of the investigation, check firewall or proxy logs to determine whether any endpoints have attempted to access the URLs in the email and whether those connections were allowed or blocked.</li><li><strong>Datasource:</strong> email</li><li><strong>Timestamp:</strong> 12/08/2026 19:30:32.057</li><li><strong>Direction:</strong> inbound</li><li><strong>Subject:</strong> Action Required: Finalize Your Onboarding Profile</li><li><strong>Sender:</strong> <code>onboarding[@]hrconnex[.]thm</code></li><li><strong>Recipient:</strong> <code>j.garcia[@]thetrydaily[.]thm</code></li><li><strong>Attachment:</strong> None</li></ul><h3>Conteúdo do e-mail</h3><blockquote class="email"><p>Hi Ms. Garcia,</p><p>Welcome to TheTryDaily!</p><p>As part of your onboarding, please complete your final profile setup so we can configure your access.</p><p>Kindly please click the link below: <strong>Set Up My Profile</strong> → <code>hxxps[://]hrconnex[.]thm/onboarding/15400654060/j.garcia</code></p><p>If you have questions, please reach out to the HR Onboarding Team.</p></blockquote></section>
+<section class="report-section" id="playbook"><h2>Playbook</h2><h3>Check Sender Reputation</h3><ul><li>Look up the sender’s domain/IP in the TryDetectThis app for threat intel.</li><li>Search historical mail logs to check if the sender has contacted other users.</li></ul><h3>Review Attachments</h3><ul><li>Upload the attachment to TryDetectThis to assess for malicious indicators.</li><li>If no threats are found, manually review the file’s contents for suspicious behavior.</li></ul></section>
+<section class="report-content" aria-labelledby="report-title">
         <h2 id="report-title">Passo a passo da investigação</h2>
-        <div class="case-sections"><section id="abrir-o-alerta-e-ler-o-playbook" class="level3">
-<h3>Abrir o alerta e ler o playbook</h3>
-<p>O alerta 8814, “Inbound Email Containing Suspicious External Link”, tem datasource <code>email</code>, direção de entrada e anexo <em>None</em>. Assumi o chamado e abri o playbook, que orienta a checar a reputação do remetente e revisar anexos.</p>
+        <div class="case-sections"><section id="passo-1-assumir-o-chamado" class="level3">
+<h3>Passo 1: Assumir o chamado</h3>
+<p>Primeiro passo, assumimos o chamado no SIEM.</p>
 <figure class="report-shot" data-evidence="1"><a href="images/thm01-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Alerta 8814 aberto no SIEM com os campos do e-mail"><img src="images/thm01-001.webp" width="1440" height="604" loading="lazy" decoding="async" alt="Alerta 8814 aberto no SIEM com os campos do e-mail"></a><figcaption>Alerta 8814 aberto no SIEM com os campos do e-mail</figcaption></figure>
 </section>
-<section id="reputa-o-do-dom-nio-remetente" class="level3">
-<h3>Reputação do domínio remetente</h3>
-<p>Pesquisei <code>hrconnex.thm</code> no TryDetectThis. O resultado foi <strong>CLEAN</strong>.</p>
+<section id="passo-1-1-playbook" class="level3">
+<h3>Passo 1.1: Playbook</h3>
+<p>Logo após isso, clicamos no “Playbook” para verificar as regras recomendadas nesse caso.</p>
+</section>
+<section id="passo-2-reputa-o-do-remetente" class="level3">
+<h3>Passo 2: Reputação do remetente</h3>
+<p>Pegamos o domínio que nos enviou o e-mail, <code>onboarding[@]hrconnex[.]thm</code>, e pesquisamos no VirusTotal e no TryDetectThis. O resultado mostrou que não é um endereço malicioso.</p>
 <figure class="report-shot" data-evidence="2"><a href="images/thm01-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: TryDetectThis: hrconnex.thm com status CLEAN"><img src="images/thm01-002.webp" width="896" height="647" loading="lazy" decoding="async" alt="TryDetectThis: hrconnex.thm com status CLEAN"></a><figcaption>TryDetectThis: hrconnex.thm com status CLEAN</figcaption></figure>
 </section>
-<section id="hist-rico-do-remetente-no-splunk" class="level3">
-<h3>Histórico do remetente no Splunk</h3>
-<p>Filtrei o SIEM por <code>sender="onboarding@hrconnex.thm"</code>. O único evento é o próprio e-mail de perfil, sem outros envios suspeitos.</p>
+<section id="passo-3-hist-rico-do-remetente-no-siem" class="level3">
+<h3>Passo 3: Histórico do remetente no SIEM</h3>
+<p>Verificamos no SIEM utilizando o filtro <code>sender="onboarding@hrconnex.thm"</code>. Verificamos que o usuário enviou um link do perfil.</p>
 <figure class="report-shot" data-evidence="3"><a href="images/thm01-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: Splunk: evento do e-mail com o link destacado"><img src="images/thm01-003.webp" width="1440" height="265" loading="lazy" decoding="async" alt="Splunk: evento do e-mail com o link destacado"></a><figcaption>Splunk: evento do e-mail com o link destacado</figcaption></figure>
 </section>
-<section id="an-lise-do-link" class="level3">
-<h3>Análise do link</h3>
-<p>Analisei o link de onboarding no TryDetectThis: <strong>CLEAN</strong>. O e-mail não tem anexo, então não havia arquivo para revisar.</p>
+<section id="passo-4-an-lise-do-link" class="level3">
+<h3>Passo 4: Análise do link</h3>
+<p>Analisamos esse link no TryDetectThis e está limpo.</p>
 <figure class="report-shot" data-evidence="4"><a href="images/thm01-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: TryDetectThis: URL do onboarding com status CLEAN"><img src="images/thm01-004.webp" width="1034" height="708" loading="lazy" decoding="async" alt="TryDetectThis: URL do onboarding com status CLEAN"></a><figcaption>TryDetectThis: URL do onboarding com status CLEAN</figcaption></figure>
 <figure class="report-shot" data-evidence="5"><a href="images/thm01-005.webp" target="_blank" rel="noopener" aria-label="Ampliar: Alerta atribuído com o botão Write case report"><img src="images/thm01-005.webp" width="1440" height="614" loading="lazy" decoding="async" alt="Alerta atribuído com o botão Write case report"></a><figcaption>Alerta atribuído com o botão Write case report</figcaption></figure>
-</section>
-<section id="fechamento-do-alerta" class="level3">
-<h3>Fechamento do alerta</h3>
-<p>Sem indício malicioso no domínio, no link ou em anexo, classifiquei o alerta como <strong>falso positivo</strong> e fechei o chamado sem escalonar.</p>
 <figure class="report-shot" data-evidence="6"><a href="images/thm01-006.webp" target="_blank" rel="noopener" aria-label="Ampliar: Janela de fechamento com False positive selecionado"><img src="images/thm01-006.webp" width="667" height="332" loading="lazy" decoding="async" alt="Janela de fechamento com False positive selecionado"></a><figcaption>Janela de fechamento com False positive selecionado</figcaption></figure>
 </section>
 </div>
       </section>
-      <section class="report-section"><h2>Conclusão</h2><p>O e-mail é uma mensagem de onboarding legítima dentro do cenário: domínio e link limpos, sem anexo. Alerta fechado como falso positivo.</p></section>
-<section class="report-section"><h2>Lições aprendidas</h2><ul><li>Um alerta de link externo nem sempre é phishing: a reputação do domínio e do link decide.</li><li>Conferir o histórico do remetente no SIEM mostra se há outros envios.</li><li>Registrar o motivo da classificação deixa a decisão auditável.</li></ul></section>
+      <section class="report-section" id="relatorio"><h2>Relatório do alerta</h2><h3>Time of activity</h3><p>Dec 8th 2026 at 16:33</p><h3>List of Related Entities</h3><ul><li>Link do perfil: <code>hxxps[://]hrconnex[.]thm/onboarding/15400654060/j.garcia</code></li><li>Domínio: <code>hrconnex[.]thm</code></li><li>Remetente: <code>onboarding[@]hrconnex[.]thm</code></li><li>Destinatário: <code>j.garcia[@]thetrydaily[.]thm</code></li><li>Assunto: Action Required: Finalize Your Onboarding Profile</li></ul><h3>Reason for Classifying as False Positive</h3><p>Verificamos o e-mail que <code>onboarding[@]hrconnex[.]thm</code> enviou para <code>j.garcia[@]thetrydaily[.]thm</code>. Ele continha o link <code>hxxps[://]hrconnex[.]thm/onboarding/15400654060/j.garcia</code>. Analisamos esse link no VirusTotal e no TryDetectThis e não há indícios maliciosos. O domínio <code>hrconnex[.]thm</code> também não apresenta nenhum indício malicioso, tanto no VirusTotal como no TryDetectThis. Verificamos também que o e-mail não tem nenhum arquivo anexado. Não foi identificado nenhum conteúdo malicioso nem comprometimento, então classificamos como falso positivo, sem necessidade de escalonamento.</p><h3>Reason for Escalating the Alert</h3><p>Sem necessidade de escalonamento.</p></section>
       <p class="lab-note">Exercício simulado. Algumas capturas foram recortadas ou tiveram campos ocultados.</p>
     </article>
     <nav class="case-neighbors" aria-label="Páginas vizinhas"><a href="../brute-force-attacks/index.html"><span aria-hidden="true">←</span> Anterior: PCAP-05</a><a href="../thm-soc-simulator-blacklisted-url-blocked/index.html"><span aria-hidden="true">→</span> Próximo: THM-02</a></nav>
