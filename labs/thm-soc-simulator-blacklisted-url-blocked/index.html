@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Triagem de um alerta de firewall do SOC Simulator do TryHackMe: acesso a URL encurtada maliciosa, bloqueado.">
+  <title>Access to Blacklisted External URL Blocked by Firewall | Portfólio SOC</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://xenun221.github.io/labs/thm-soc-simulator-blacklisted-url-blocked/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Portfólio SOC | Gabriel Nunes Nascimento">
+  <meta property="og:title" content="Access to Blacklisted External URL Blocked by Firewall | Portfólio SOC">
+  <meta property="og:description" content="Triagem de um alerta de firewall do SOC Simulator do TryHackMe: acesso a URL encurtada maliciosa, bloqueado.">
+  <meta property="og:url" content="https://xenun221.github.io/labs/thm-soc-simulator-blacklisted-url-blocked/index.html">
+  <meta property="og:image" content="https://xenun221.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&amp;display=swap">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body id="inicio" class="case-document">
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="header"><div class="wrap bar">
+    <a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">GN</span><span>Gabriel Nunes <small>PORTFÓLIO SOC</small></span></a>
+    <nav aria-label="Navegação principal"><a href="../../index.html#labs">Labs e desafios</a><a href="../../index.html#competencias">Competências</a><a href="../../homelab/index.html">Home Lab</a><a href="../../index.html#contato">Contato</a></nav>
+  </div></header>
+  <main id="principal" class="wrap case-page">
+    <div class="case-path"><a class="back" href="../../index.html#labs"><span aria-hidden="true">←</span> Voltar ao portfólio</a><span class="case-tag">Phishing</span></div>
+    <article>
+      <header class="case-heading"><h1>Access to Blacklisted External URL Blocked by Firewall</h1><dl class="case-facts"><div><dt>Categoria</dt><dd>Phishing</dd></div><div><dt>Caso</dt><dd>THM-02</dd></div><div><dt>Registro</dt><dd>Verdadeiro positivo</dd></div></dl></header>
+      <section class="report-section report-summary"><h2>Resumo</h2><p>Alerta <strong>8816</strong> (severidade alta, origem firewall): o host <code>10[.]20[.]2[.]17</code> tentou acessar <code>hxxp[://]bit[.]ly/3sHkX3da12340</code> (<code>67[.]199[.]248[.]11</code>, porta 80). A URL foi apontada como phishing no VirusTotal e no TryDetectThis e o firewall <strong>bloqueou</strong> a conexão. Classificado como <strong>verdadeiro positivo</strong>, sem escalonamento.</p></section>
+      <section class="report-iocs"><h2 id="indicadores">IOCs</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de indicadores"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Observação</th></tr></thead><tbody><tr><th scope="row">IP</th><td><code>10[.]20[.]2[.]17</code></td><td>Host interno de origem (porta 34257).</td></tr><tr><th scope="row">IP</th><td><code>67[.]199[.]248[.]11</code></td><td>Destino na porta 80. Netname BITLY (ARIN). 3/92 no VirusTotal.</td></tr><tr><th scope="row">URL</th><td><code>hxxp[://]bit[.]ly/3sHkX3da12340</code></td><td>Link encurtado. 2/93 no VirusTotal, MALICIOUS no TryDetectThis.</td></tr></tbody></table></div></section>
+      <section class="report-content" aria-labelledby="report-title">
+        <h2 id="report-title">Passo a passo da investigação</h2>
+        <div class="case-sections"><section id="assumir-o-chamado-e-ler-o-playbook" class="level3">
+<h3>Assumir o chamado e ler o playbook</h3>
+<p>Escolhi o alerta de maior prioridade (8816, severidade alta). O playbook “Conexão de saída suspeita” orienta revisar os detalhes da conexão, avaliar a reputação do domínio ou IP e correlacionar com a atividade interna.</p>
+<figure class="report-shot" data-evidence="1"><a href="images/thm02-001.webp" target="_blank" rel="noopener" aria-label="Ampliar: Alerta 8816 com os campos do firewall"><img src="images/thm02-001.webp" width="1440" height="703" loading="lazy" decoding="async" alt="Alerta 8816 com os campos do firewall"></a><figcaption>Alerta 8816 com os campos do firewall</figcaption></figure>
+<figure class="report-shot" data-evidence="2"><a href="images/thm02-002.webp" target="_blank" rel="noopener" aria-label="Ampliar: Playbook de conexão de saída suspeita"><img src="images/thm02-002.webp" width="1440" height="739" loading="lazy" decoding="async" alt="Playbook de conexão de saída suspeita"></a><figcaption>Playbook de conexão de saída suspeita</figcaption></figure>
+</section>
+<section id="reputa-o-do-ip-de-destino" class="level3">
+<h3>Reputação do IP de destino</h3>
+<p>O IP <code>67.199.248.11</code> aparece com <strong>3/92</strong> fornecedores marcando como malicioso no VirusTotal e com status <strong>MALICIOUS</strong> no TryDetectThis.</p>
+<figure class="report-shot" data-evidence="3"><a href="images/thm02-003.webp" target="_blank" rel="noopener" aria-label="Ampliar: VirusTotal: IP 67.199.248.11 com 3/92 detecções"><img src="images/thm02-003.webp" width="1440" height="765" loading="lazy" decoding="async" alt="VirusTotal: IP 67.199.248.11 com 3/92 detecções"></a><figcaption>VirusTotal: IP 67.199.248.11 com 3/92 detecções</figcaption></figure>
+<figure class="report-shot" data-evidence="4"><a href="images/thm02-004.webp" target="_blank" rel="noopener" aria-label="Ampliar: TryDetectThis: IP com status MALICIOUS"><img src="images/thm02-004.webp" width="909" height="710" loading="lazy" decoding="async" alt="TryDetectThis: IP com status MALICIOUS"></a><figcaption>TryDetectThis: IP com status MALICIOUS</figcaption></figure>
+</section>
+<section id="reputa-o-da-url" class="level3">
+<h3>Reputação da URL</h3>
+<p>A URL encurtada teve <strong>2/93</strong> detecções no VirusTotal (Fortinet e Gridinsoft como phishing) e <strong>MALICIOUS</strong> no TryDetectThis.</p>
+<figure class="report-shot" data-evidence="5"><a href="images/thm02-005.webp" target="_blank" rel="noopener" aria-label="Ampliar: TryDetectThis: URL bit.ly com status MALICIOUS"><img src="images/thm02-005.webp" width="981" height="807" loading="lazy" decoding="async" alt="TryDetectThis: URL bit.ly com status MALICIOUS"></a><figcaption>TryDetectThis: URL bit.ly com status MALICIOUS</figcaption></figure>
+<figure class="report-shot" data-evidence="6"><a href="images/thm02-006.webp" target="_blank" rel="noopener" aria-label="Ampliar: VirusTotal: URL com 2/93 detecções"><img src="images/thm02-006.webp" width="1440" height="847" loading="lazy" decoding="async" alt="VirusTotal: URL com 2/93 detecções"></a><figcaption>VirusTotal: URL com 2/93 detecções</figcaption></figure>
+</section>
+<section id="whois-e-abuseipdb" class="level3">
+<h3>WHOIS e AbuseIPDB</h3>
+<p>O WHOIS (ARIN) mostra o bloco 67.199.248.0/24 em nome da <strong>Bitly Inc</strong>. No AbuseIPDB o IP tem 0% de confiança de abuso, mas 863 relatos históricos. Como o IP é infraestrutura do encurtador, o veredito vem do link e não do IP isolado.</p>
+<figure class="report-shot" data-evidence="7"><a href="images/thm02-007.webp" target="_blank" rel="noopener" aria-label="Ampliar: ARIN: bloco 67.199.248.0/24 em nome de Bitly Inc"><img src="images/thm02-007.webp" width="1134" height="898" loading="lazy" decoding="async" alt="ARIN: bloco 67.199.248.0/24 em nome de Bitly Inc"></a><figcaption>ARIN: bloco 67.199.248.0/24 em nome de Bitly Inc</figcaption></figure>
+<figure class="report-shot" data-evidence="8"><a href="images/thm02-008.webp" target="_blank" rel="noopener" aria-label="Ampliar: AbuseIPDB: 0% de confiança, 863 relatos"><img src="images/thm02-008.webp" width="1440" height="676" loading="lazy" decoding="async" alt="AbuseIPDB: 0% de confiança, 863 relatos"></a><figcaption>AbuseIPDB: 0% de confiança, 863 relatos</figcaption></figure>
+</section>
+<section id="logs-no-splunk" class="level3">
+<h3>Logs no Splunk</h3>
+<p>Pesquisei <code>DestinationIP="67.199.248.11"</code> no Splunk: um único evento, com <code>Action: blocked</code>, regra <em>Blocked Websites</em>, origem 10.20.2.17:34257 e destino porta 80. A conexão não foi concluída.</p>
+<figure class="report-shot" data-evidence="9"><a href="images/thm02-009.webp" target="_blank" rel="noopener" aria-label="Ampliar: Splunk: evento do firewall com Action blocked"><img src="images/thm02-009.webp" width="1440" height="617" loading="lazy" decoding="async" alt="Splunk: evento do firewall com Action blocked"></a><figcaption>Splunk: evento do firewall com Action blocked</figcaption></figure>
+</section>
+<section id="classifica-o" class="level3">
+<h3>Classificação</h3>
+<p>Fechei como <strong>verdadeiro positivo</strong>. Não houve escalonamento porque o bloqueio impediu o acesso.</p>
+<figure class="report-shot" data-evidence="10"><a href="images/thm02-010.webp" target="_blank" rel="noopener" aria-label="Ampliar: Janela de fechamento com True positive selecionado"><img src="images/thm02-010.webp" width="1440" height="715" loading="lazy" decoding="async" alt="Janela de fechamento com True positive selecionado"></a><figcaption>Janela de fechamento com True positive selecionado</figcaption></figure>
+</section>
+</div>
+      </section>
+      <section class="report-section"><h2>Conclusão</h2><p>O host interno tentou abrir um link de phishing encurtado e o firewall bloqueou. Alerta verdadeiro positivo, sem comprometimento identificado.</p></section>
+<section class="report-section"><h2>Lições aprendidas</h2><ul><li>Encurtadores escondem o destino real, então a URL completa precisa de análise.</li><li>Um IP de serviço legítimo pode ter baixa reputação de abuso e ainda servir links maliciosos.</li><li>Correlacionar o alerta com o log do firewall confirma se a conexão foi bloqueada ou permitida.</li><li>Remediações: manter o bloqueio, localizar a origem do link, checar outros hosts e orientar o usuário.</li></ul></section>
+      <p class="lab-note">Exercício simulado. Algumas capturas foram recortadas ou tiveram campos ocultados.</p>
+    </article>
+    <nav class="case-neighbors" aria-label="Páginas vizinhas"><a href="../thm-soc-simulator-email-link-onboarding/index.html"><span aria-hidden="true">←</span> Anterior: THM-01</a><a href="../thm-soc-simulator-email-amazon-package/index.html"><span aria-hidden="true">→</span> Próximo: THM-03</a></nav>
+  </main>
+  <footer class="footer"><div class="wrap footer-content">
+    <div><strong>Gabriel Nunes Nascimento</strong><p>Portfólio de estudos em segurança defensiva.</p></div>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </div></footer>
+</body></html>
